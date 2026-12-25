@@ -24,9 +24,9 @@ const PLATES: ExhibitPlate[] = [
     title: 'Every workspace keeps its own light, tabs, and calm.',
     shortcut: 'Alt+1..4',
     summary:
-      'Organize School, Work, Studio, and Night into distinct translucent spaces with collapsible folders, Essentials tiles, and adaptive APCA typography.',
+      'Organize Atelier, Systems, Editorial, and Night into distinct translucent spaces with collapsible folders, Essentials tiles, and adaptive contrast typography.',
     src: '/screenshots/hero.webp',
-    alt: 'Real Zendia desktop capture showing School, Studio, Work, and Travel Liquid Glass spaces',
+    alt: 'Zendia Atelier Liquid Glass space with Essentials tiles, collapsible folders, and editorial reading view',
   },
   {
     id: 'colours',
@@ -65,12 +65,12 @@ const PLATES: ExhibitPlate[] = [
     id: 'profiles',
     num: '05',
     label: 'Isolated Profiles',
-    title: 'Personal, Work, and School never bleed together.',
+    title: 'Personal, Studio, and Systems never bleed together.',
     shortcut: 'Ctrl+Shift+P',
     summary:
       'Each profile runs its own cookies, logins, extensions, pixel avatar, and calm New Tab page so switching contexts takes one click.',
     src: '/screenshots/profiles.webp',
-    alt: 'Zendia desktop capture showing Profiles switcher and 8x8 pixel avatars',
+    alt: 'Zendia desktop capture showing Personal, Studio, Systems, and Research profiles with 8x8 pixel avatars',
   },
   {
     id: 'toolbar',
