@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ecece7" />
+    <title>ZENDIA: The web, through real glass.</title>
+    <meta
+      name="description"
+      content="Zendia is an independent desktop browser built from scratch on Ladybird and Rust. Real Liquid Glass optics, uBlock Origin built in, Chrome & Firefox extensions, 176 ms cold start, and zero telemetry."
+    />
+    <meta property="og:title" content="ZENDIA: The web, through real glass." />
+    <meta
+      property="og:description"
+      content="Independent desktop browser built on Ladybird and Rust. 176.2 ms cold launch, 121.4 MB at rest, uBlock Origin built in, and zero telemetry."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/art/prism-hero-light.webp" />
+    <link rel="icon" href="/brand/zendia.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/zendia-256.png" />
+
+    <!-- Fonts: Bricolage Grotesque (Architectural Display & UI), Fraunces (Italic Optical Accent), IBM Plex Mono (Telemetry & Indices) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-FOUC theme bootstrapper -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          var stored = null;
+          try {
+            stored = localStorage.getItem('zendia_site_theme');
+          } catch (e) {}
+          var dark = stored === 'dark' || (stored !== 'light' && mq.matches);
+          root.setAttribute('data-theme', dark ? 'dark' : 'light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#090a0e' : '#ecece7');
+        }
+        apply();
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+/* Zendia Landing Page: Clean-Slate Swiss Optical Tokens
+ * Palette: Museum Stone (#ECECE7) + Carbon Ink (#0B0C10) + Optical Vermilion-Amber (#B83B14)
+ * Dark Mode: Carbon Studio (#090A0E) + Chalk White (#F4F5F7) + Luminous Amber (#FFAE63)
+ */
+
+:root {
+  /* Typography */
+  --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-italic: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Mode: Museum Stone Architectural Paper */
+  --bg: #ecece7;
+  --surface: #ffffff;
+  --surface-alt: #e3e3dc;
+  --ink: #0b0c10;
+  --ink-2: #434651;
+  --ink-3: #595d6a;
+  --rule: rgba(11, 12, 16, 0.14);
+  --rule-strong: rgba(11, 12, 16, 0.3);
+
+  /* Deliberate Single Brand Accent (Optical Vermilion-Amber, >= 5.3:1 on stone) */
+  --accent: #b83b14;
+  --accent-soft: rgba(184, 59, 20, 0.09);
+  --accent-ink: #ffffff;
+
+  /* Solid Inverted Action Block */
+  --inv-bg: #0b0c10;
+  --inv-ink: #f4f5f7;
+  --inv-bg-hover: #21232d;
+
+  /* Dedicated Obsidian Carbon Exhibition & Telemetry Surface */
+  --obs-bg: #090a0e;
+  --obs-surface: #12141b;
+  --obs-surface-2: #191c26;
+  --obs-ink: #f4f5f7;
+  --obs-ink-2: #bcc1d0;
+  --obs-ink-3: #949bb0;
+  --obs-rule: rgba(244, 245, 247, 0.14);
+  --obs-rule-strong: rgba(244, 245, 247, 0.3);
+  --obs-accent: #ffae63;
+
+  /* Architectural Radius Hierarchy */
+  --r-none: 0px;
+  --r-ctrl: 4px;
+  --r-plate: 8px;
+
+  /* Layout Rhythm */
+  --nav-h: 58px;
+  --pad-x: clamp(18px, 3.2vw, 44px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #090a0e;
+  --surface: #12141b;
+  --surface-alt: #171a23;
+  --ink: #f4f5f7;
+  --ink-2: #bcc1d0;
+  --ink-3: #949bb0;
+  --rule: rgba(244, 245, 247, 0.14);
+  --rule-strong: rgba(244, 245, 247, 0.3);
+
+  --accent: #ffae63;
+  --accent-soft: rgba(255, 174, 99, 0.12);
+  --accent-ink: #090a0e;
+
+  --inv-bg: #f4f5f7;
+  --inv-ink: #090a0e;
+  --inv-bg-hover: #ffffff;
+
+  color-scheme: dark;
+}

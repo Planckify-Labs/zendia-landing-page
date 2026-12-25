@@ -1,0 +1,244 @@
+/* Clean-Slate Base Reset, Accessibility & Core Utilities */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.56;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition: background-color 0.28s var(--ease-out), color 0.28s var(--ease-out);
+}
+
+img,
+picture,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dt,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* High-contrast keyboard focus ring across light, dark, and obsidian bands */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.obsidian-band :focus-visible {
+  outline-color: var(--obs-accent);
+}
+
+/* Keyboard Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: var(--r-ctrl);
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: top 0.16s var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Native CSS Scroll-Driven Top Progress Rail (per modern-web-guidance) */
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 120;
+  background: var(--accent);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes rail-grow {
+      from {
+        transform: scaleX(0);
+        opacity: 1;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    .scroll-rail {
+      animation: rail-grow linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+/* Living Liquid Glass Mascot Canvas Host (max-width: none prevents overhang clipping!) */
+.glass-mascot-box {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.glass-mascot-box.is-interactive {
+  cursor: pointer;
+}
+
+.glass-mascot-canvas {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Architectural Action Buttons (sharp precision 4px corners, zero generic pills) */
+.arch-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--inv-bg);
+  border-radius: var(--r-ctrl);
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+.arch-btn-primary:hover {
+  background: var(--inv-bg-hover);
+  transform: translateY(-1px);
+}
+
+.arch-btn-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.arch-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+
+.arch-btn-secondary:hover {
+  border-color: var(--ink);
+}
+
+/* Screenshot zoom hit-layer & hover hint */
+.shot-zoom-btn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  padding: 0;
+}
+
+.shot-zoom-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: var(--r-ctrl);
+  background: rgba(9, 10, 14, 0.86);
+  color: #f4f5f7;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  pointer-events: none;
+}
+
+.plate-box:hover .shot-zoom-hint,
+.ex-plate-frame:hover .shot-zoom-hint,
+.shot-zoom-btn:focus-visible + .shot-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}

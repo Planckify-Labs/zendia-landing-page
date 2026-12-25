@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef0f4"/></linearGradient></defs>
+<g transform="translate(512 512)">
+<path d="M-468 -197.92C-468 -319.46 -445.45 -366.95 -406.2 -406.2C-366.95 -445.45 -319.46 -468 -197.92 -468L197.92 -468C319.46 -468 366.95 -445.45 406.2 -406.2C445.45 -366.95 468 -319.46 468 -197.92L468 197.92C468 319.46 445.45 366.95 406.2 406.2C366.95 445.45 319.46 468 197.92 468L-197.92 468C-319.46 468 -366.95 445.45 -406.2 406.2C-445.45 366.95 -468 319.46 -468 197.92Z" fill="url(#plate)"/>
+<g transform="scale(1.136)">
+<defs>
+  <linearGradient id="dawn" gradientUnits="userSpaceOnUse" x1="-279" y1="-319" x2="11" y2="11">
+    <stop offset="0" stop-color="#ffc777"/>
+    <stop offset="0.5" stop-color="#fca7ea"/>
+    <stop offset="1" stop-color="#c099ff"/>
+  </linearGradient>
+  <mask id="inside" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024"><path d="M0 -230.2A42 42 0 0 0 -49.54 -271.52A276 276 0 0 0 -49.54 271.52A42 42 0 0 0 0 230.2Z" transform="translate(-35 -35) rotate(-135)" fill="#fff"/></mask>
+  <mask id="behind" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024"><rect x="-512" y="-512" width="1024" height="1024" fill="#fff"/><path d="M0 -230.2A42 42 0 0 0 -49.54 -271.52A276 276 0 0 0 -49.54 271.52A42 42 0 0 0 0 230.2Z" transform="translate(-35 -35) rotate(-135)" fill="#000" stroke="#fff" stroke-width="4"/></mask>
+  <mask id="outside" maskUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024"><rect x="-512" y="-512" width="1024" height="1024" fill="#fff"/><path d="M0 -230.2A42 42 0 0 0 -49.54 -271.52A276 276 0 0 0 -49.54 271.52A42 42 0 0 0 0 230.2Z" transform="translate(-35 -35) rotate(-135)" fill="#000"/></mask>
+  <filter id="frost" filterUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="15"/><feColorMatrix type="saturate" values="1.5"/></filter>
+  <filter id="soft" filterUnits="userSpaceOnUse" x="-512" y="-512" width="1024" height="1024"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<g mask="url(#behind)"><circle cx="-79" cy="-79" r="162" fill="url(#dawn)"/></g>
+<g mask="url(#outside)"><rect x="-512" y="-512" width="1024" height="1024" fill="#fff" fill-opacity="0"/><g transform="translate(0 18)" filter="url(#soft)" opacity="0.2"><path d="M0 -230.2A42 42 0 0 0 -49.54 -271.52A276 276 0 0 0 -49.54 271.52A42 42 0 0 0 0 230.2Z" transform="translate(-35 -35) rotate(-135)"/></g></g>
+<g mask="url(#inside)"><rect x="-512" y="-512" width="1024" height="1024" fill="#fff" fill-opacity="0"/><circle cx="-79" cy="-79" r="162" fill="url(#dawn)" filter="url(#frost)"/></g>
+<path d="M0 -230.2A42 42 0 0 0 -49.54 -271.52A276 276 0 0 0 -49.54 271.52A42 42 0 0 0 0 230.2Z" transform="translate(-35 -35) rotate(-135)" fill="#c099ff" fill-opacity="0.5"/>
+</g>
+</g>
+</svg>
