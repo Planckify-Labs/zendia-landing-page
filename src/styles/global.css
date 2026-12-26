@@ -235,8 +235,8 @@ ol {
   bottom: 12px;
   padding: 5px 10px;
   border-radius: var(--r-ctrl);
-  background: rgba(9, 10, 14, 0.86);
-  color: #f4f5f7;
+  background: rgba(26, 27, 38, 0.86);
+  color: #c8d3f5;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   opacity: 0;

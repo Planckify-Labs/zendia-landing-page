@@ -102,8 +102,8 @@ export function SwissHeader({ theme, onToggleTheme, audioState, onToggleMusic }:
               type="button"
               className="sh-tool-icon"
               onClick={onToggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light stone theme' : 'Switch to dark carbon theme'}
-              title={theme === 'dark' ? 'Switch to Light Stone' : 'Switch to Dark Carbon'}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {theme === 'dark' ? (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -192,7 +192,7 @@ export function SwissHeader({ theme, onToggleTheme, audioState, onToggleMusic }:
               {playing ? 'Pause Ambient Audio' : 'Play Ambient Audio'}
             </button>
             <button type="button" className="arch-btn-secondary" onClick={onToggleTheme}>
-              {theme === 'dark' ? 'Switch to Light Stone' : 'Switch to Dark Carbon'}
+              {theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             </button>
           </div>
         </div>

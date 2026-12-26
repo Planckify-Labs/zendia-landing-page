@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ecece7" />
-    <title>Zendia browser: Open a tab. Breathe out.</title>
+    <meta name="theme-color" content="#f5f6fa" />
+    <title>Zendia browser: The internet, but yours.</title>
     <meta
       name="description"
       content="Zendia is a free desktop browser for Linux and Windows, built on Ladybird and Rust. It runs both Chrome and Firefox extensions and works with your AI agent, with a 378 ms cold start, no tracking, and no account."
     />
-    <meta property="og:title" content="Zendia: Open a tab. Breathe out." />
+    <meta property="og:title" content="Zendia: The internet, but yours." />
     <meta
       property="og:description"
       content="A free desktop browser on the new Ladybird engine. Chrome and Firefox extensions, your own AI agent, no tracking, and no account."
@@ -46,7 +46,7 @@
           var dark = stored === 'dark' || (stored !== 'light' && mq.matches);
           root.setAttribute('data-theme', dark ? 'dark' : 'light');
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', dark ? '#090a0e' : '#ecece7');
+          if (meta) meta.setAttribute('content', dark ? '#1e2030' : '#f5f6fa');
         }
         apply();
       })();

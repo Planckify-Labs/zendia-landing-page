@@ -30,13 +30,13 @@ const FOOTAGE = {
     src: '/film/sun-day.mp4',
     poster: '/film/sun-day.webp',
     alt: 'Zendia’s setup: a sun inside a glass drop is dragged across a valley, and the whole scene changes colour with it',
-    caption: 'Recorded in Zendia’s setup: drag the sun to choose your colours',
+    caption: 'Video of Zendia’s setup: moving the sun changes your colours',
   },
   dark: {
     src: '/film/sun-night.mp4',
     poster: '/film/sun-night.webp',
     alt: 'Zendia’s setup by night: a moon inside a glass drop is dragged across a valley, and the whole scene changes colour with it',
-    caption: 'Recorded in Zendia’s setup: hang the sun low and it’s night',
+    caption: 'Video of Zendia’s setup: a low sun turns it to night',
   },
 } as const;
 
@@ -373,17 +373,17 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
             <span>FREE &amp; OPEN SOURCE</span>
           </div>
           <h1 id="hero-heading" className="mh-display">
-            OPEN A TAB.
+            THE INTERNET,
             <br />
-            <em>Breathe out.</em>
+            <em>but yours.</em>
           </h1>
         </div>
 
         <div className="mh-action-cell">
           <p className="mh-promise">
-            Zendia is a browser that feels like yours from the first minute. Drag the sun, and it
-            takes on your colours. Chrome and Firefox extensions both work, and there’s no tracking
-            and no account.
+            Zendia is a quiet web browser that looks the way you like. Choose its colours when you
+            set it up, add extensions from Chrome or Firefox, and browse with no tracking and no
+            account.
           </p>
 
           <div className="mh-actions">
@@ -399,7 +399,7 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
 
           <div className="mh-micro-specs">
             <span>FOR LINUX AND WINDOWS</span>
-            <span>378 MS COLD START</span>
+            <span>OPENS IN 0.4 SECONDS</span>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 /* Zendia Landing Page: Clean-Slate Swiss Optical Tokens
- * Palette: Museum Stone (#ECECE7) + Carbon Ink (#0B0C10) + Optical Vermilion-Amber (#B83B14)
- * Dark Mode: Carbon Studio (#090A0E) + Chalk White (#F4F5F7) + Luminous Amber (#FFAE63)
+ * Palette: Zendia's own default theme (ladybird: Zendia/UI/Freya/src/ui/theme/data.rs)
+ * The accent is the purple of the logo; --ink-2 in dark is the midpoint of text and muted
  */
 
 :root {
@@ -12,36 +12,36 @@
   /* Smallest label size anywhere on the page */
   --fs-micro: 12px;
 
-  /* Light Mode: Museum Stone Architectural Paper */
-  --bg: #ecece7;
+  /* Light mode */
+  --bg: #f5f6fa;
   --surface: #ffffff;
-  --surface-alt: #e3e3dc;
-  --ink: #0b0c10;
-  --ink-2: #434651;
-  --ink-3: #595d6a;
-  --rule: rgba(11, 12, 16, 0.14);
-  --rule-strong: rgba(11, 12, 16, 0.3);
+  --surface-alt: #e6e8f0;
+  --ink: #1f2335;
+  --ink-2: #3b4261;
+  --ink-3: #545c8a;
+  --rule: rgba(31, 35, 53, 0.14);
+  --rule-strong: rgba(31, 35, 53, 0.3);
 
-  /* Deliberate Single Brand Accent (Optical Vermilion-Amber, >= 5.3:1 on stone) */
-  --accent: #b83b14;
-  --accent-soft: rgba(184, 59, 20, 0.09);
+  /* The single brand accent: the logo's purple */
+  --accent: #7340cc;
+  --accent-soft: rgba(115, 64, 204, 0.09);
   --accent-ink: #ffffff;
 
   /* Solid Inverted Action Block */
-  --inv-bg: #0b0c10;
-  --inv-ink: #f4f5f7;
-  --inv-bg-hover: #21232d;
+  --inv-bg: #1f2335;
+  --inv-ink: #f5f6fa;
+  --inv-bg-hover: #3b4261;
 
-  /* Dedicated Obsidian Carbon Exhibition & Telemetry Surface */
-  --obs-bg: #090a0e;
-  --obs-surface: #12141b;
-  --obs-surface-2: #191c26;
-  --obs-ink: #f4f5f7;
-  --obs-ink-2: #bcc1d0;
-  --obs-ink-3: #949bb0;
-  --obs-rule: rgba(244, 245, 247, 0.14);
-  --obs-rule-strong: rgba(244, 245, 247, 0.3);
-  --obs-accent: #ffae63;
+  /* Night chapters, dark in both themes */
+  --obs-bg: #1a1b26;
+  --obs-surface: #1e2030;
+  --obs-surface-2: #2a2d45;
+  --obs-ink: #c8d3f5;
+  --obs-ink-2: #abb5de;
+  --obs-ink-3: #8f98c4;
+  --obs-rule: rgba(200, 211, 245, 0.14);
+  --obs-rule-strong: rgba(200, 211, 245, 0.3);
+  --obs-accent: #c099ff;
 
   /* Architectural Radius Hierarchy */
   --r-none: 0px;
@@ -64,22 +64,22 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #090a0e;
-  --surface: #12141b;
-  --surface-alt: #171a23;
-  --ink: #f4f5f7;
-  --ink-2: #bcc1d0;
-  --ink-3: #949bb0;
-  --rule: rgba(244, 245, 247, 0.14);
-  --rule-strong: rgba(244, 245, 247, 0.3);
+  --bg: #1e2030;
+  --surface: #2a2d45;
+  --surface-alt: #1a1b26;
+  --ink: #c8d3f5;
+  --ink-2: #abb5de;
+  --ink-3: #8f98c4;
+  --rule: rgba(200, 211, 245, 0.14);
+  --rule-strong: rgba(200, 211, 245, 0.3);
 
-  --accent: #ffae63;
-  --accent-soft: rgba(255, 174, 99, 0.12);
-  --accent-ink: #090a0e;
+  --accent: #c099ff;
+  --accent-soft: rgba(192, 153, 255, 0.12);
+  --accent-ink: #1a1b26;
 
-  --inv-bg: #f4f5f7;
-  --inv-ink: #090a0e;
-  --inv-bg-hover: #ffffff;
+  --inv-bg: #c8d3f5;
+  --inv-ink: #1a1b26;
+  --inv-bg-hover: #f5f6fa;
 
   color-scheme: dark;
 }

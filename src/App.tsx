@@ -28,7 +28,7 @@ export function App() {
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#090a0e' : '#ecece7');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#1e2030' : '#f5f6fa');
     try {
       localStorage.setItem('zendia_site_theme', theme);
     } catch {
