@@ -1,7 +1,7 @@
 # Zendia Landing Page Design Direction (Clean-Slate Optical Monolith)
 
 ## Identity
-- **Product:** Zendia (`v0.2.4`, Planckify Labs), an independent desktop web browser built from scratch on the Ladybird engine and native Rust (Freya).
+- **Product:** Zendia (`v0.2.5`, Planckify Labs), an independent desktop web browser built from scratch on the Ladybird engine and native Rust (Freya).
 - **Personality:** Swiss-Japanese architectural precision meets physical optical hardware. Clean `1px` edge-to-edge structural grid lines, monumental tight-tracked grotesk typography, dramatic Museum Stone and Obsidian Carbon chapters, and real GPU WebGL2 optical glass refraction over bespoke studio photography.
 - **Dials:** `ENERGY 3 / RHYTHM 3 / MOTION 3`
 

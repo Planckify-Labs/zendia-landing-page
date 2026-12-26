@@ -1,8 +1,8 @@
 // Real verified Zendia product data, spaces, keymaps, benchmarks, privacy disclosures,
-// and release metadata sourced directly from Planckify-Labs/zendia-desktop (v0.2.4)
+// and release metadata sourced directly from Planckify-Labs/zendia-desktop (v0.2.5)
 // and Planckify-Labs/cgx-webext.
 
-export const ZENDIA_VERSION = '0.2.4';
+export const ZENDIA_VERSION = '0.2.5';
 export const REPO_URL = 'https://github.com/Planckify-Labs/zendia-desktop';
 export const RELEASES_URL = 'https://github.com/Planckify-Labs/zendia-desktop/releases';
 export const ISSUES_URL = 'https://github.com/Planckify-Labs/zendia-desktop/issues';
@@ -356,6 +356,6 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Is Zendia free, private, and available for my OS?',
-    a: 'Zendia is free and open source under the BSD-2-Clause license, with zero telemetry and no Zendia account. Native v0.2.4 builds ship for Linux (Ubuntu 22.04+ AppImage and tarball) and Windows 10/11, with macOS packaging in progress on GitHub.',
+    a: 'Zendia is free and open source under the BSD-2-Clause license, with zero telemetry and no Zendia account. Native v0.2.5 builds ship for Linux (Ubuntu 22.04+ AppImage and tarball) and Windows 10/11, with macOS packaging in progress on GitHub.',
   },
 ];
