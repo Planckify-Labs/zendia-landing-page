@@ -27,8 +27,8 @@ export function SwissHeader({ theme, onToggleTheme, audioState, onToggleMusic }:
       : audioState === 'error'
         ? 'Blocked'
         : playing
-          ? 'Audio On'
-          : 'Audio';
+          ? 'Pause music'
+          : 'Play music';
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
@@ -88,7 +88,7 @@ export function SwissHeader({ theme, onToggleTheme, audioState, onToggleMusic }:
               type="button"
               className={`sh-tool-btn${playing ? ' is-active' : ''}`}
               onClick={onToggleMusic}
-              aria-label={playing ? 'Pause Zendia ambient audio' : 'Play Zendia ambient audio'}
+              aria-label={playing ? 'Pause music' : 'Play music'}
             >
               <span className="sh-bars" aria-hidden="true">
                 <i />
@@ -189,7 +189,7 @@ export function SwissHeader({ theme, onToggleTheme, audioState, onToggleMusic }:
 
           <div className="mobile-drawer-foot">
             <button type="button" className="arch-btn-secondary" onClick={onToggleMusic}>
-              {playing ? 'Pause Ambient Audio' : 'Play Ambient Audio'}
+              {playing ? 'Pause music' : 'Play music'}
             </button>
             <button type="button" className="arch-btn-secondary" onClick={onToggleTheme}>
               {theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}

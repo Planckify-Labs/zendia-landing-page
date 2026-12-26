@@ -26,7 +26,7 @@ const COMMANDS: Partial<Record<PlatformId, string>> = {
     'git clone https://github.com/Planckify-Labs/cgx-webext.git && git clone https://github.com/Planckify-Labs/zendia-desktop.git && cd zendia-desktop && Zendia/Meta/zendia.py run',
 };
 
-export function DownloadFooter() {
+export function DownloadFooter({ theme }: { theme: 'light' | 'dark' }) {
   const [visitor] = useState(detectPlatform);
   const [platform, setPlatform] = useState<PlatformId>(
     visitor === 'windows' ? 'windows' : visitor === 'macos' ? 'source' : 'linux',
@@ -50,13 +50,13 @@ export function DownloadFooter() {
 
   return (
     <>
-      {/* Architectural Daylight Glass Interlude Strip */}
-      <div className="glass-panorama" aria-hidden="true">
+      {/* The valley from Zendia's setup, by day or by night with the theme */}
+      <div className="valley-strip" aria-hidden="true">
         <img
-          src="/art/architectural-glass-strip.webp"
+          src={theme === 'dark' ? '/film/valley-night.webp' : '/film/valley-day.webp'}
           alt=""
-          width={1440}
-          height={810}
+          width={2560}
+          height={818}
           loading="lazy"
           decoding="async"
         />

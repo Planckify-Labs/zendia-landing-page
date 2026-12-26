@@ -76,7 +76,7 @@ export function App() {
         {/* Section 1: Headline and download, over real Zendia footage behind live glass */}
         <MonolithHero theme={theme} />
 
-        {/* Section 2: Obsidian Exhibition Deck of Real Zendia Captures + Command Bar */}
+        {/* Section 2: Exhibition Deck of real Zendia captures */}
         <ExhibitionDeck onOpenLightbox={openLightbox} />
 
         {/* Section 3: 1px Swiss Grid Essentials Matrix (6-Browser Importer + Extensions + 4K/Torrents) */}
@@ -92,7 +92,7 @@ export function App() {
         <TelemetryLedger onOpenLightbox={openLightbox} />
 
         {/* Section 7: Architectural Glass Panorama, Download Desk, Real FAQ & Edge-to-Edge Masthead */}
-        <DownloadFooter />
+        <DownloadFooter theme={theme} />
       </main>
 
       <Lightbox image={lightboxImage} onClose={closeLightbox} />    </>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useState } from 'react';
 import { soundEngine } from '../audio/soundEngine';
 
 interface ExhibitionDeckProps {
@@ -85,44 +85,7 @@ const PLATES: ExhibitPlate[] = [
 
 export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
   const [activeId, setActiveId] = useState(PLATES[0].id);
-  const [cmdOpen, setCmdOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const cmdRef = useRef<HTMLDialogElement>(null);
-
   const active = PLATES.find((p) => p.id === activeId) ?? PLATES[0];
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setCmdOpen((v) => !v);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  useEffect(() => {
-    const d = cmdRef.current;
-    if (!d) return;
-    if (cmdOpen && !d.open) {
-      setQuery('');
-      d.showModal();
-    } else if (!cmdOpen && d.open) {
-      d.close();
-    }
-  }, [cmdOpen]);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return PLATES;
-    return PLATES.filter(
-      (p) =>
-        p.label.toLowerCase().includes(q) ||
-        p.title.toLowerCase().includes(q) ||
-        p.summary.toLowerCase().includes(q),
-    );
-  }, [query]);
 
   return (
     <section id="exhibition" className="exhibition-section obsidian-band" aria-labelledby="exhibition-heading">
@@ -130,19 +93,6 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
         <div className="ex-top-left">
           <span className="band-idx">[01]</span>
           <span>WORKSPACES &amp; LAYOUTS</span>
-        </div>
-        <div className="ex-top-right">
-          <button
-            type="button"
-            className="ex-cmd-trigger"
-            onClick={() => {
-              setCmdOpen(true);
-              soundEngine.playSelect(true);
-            }}
-          >
-            <kbd>Ctrl+K</kbd>
-            <span>Command Bar</span>
-          </button>
         </div>
       </div>
 
@@ -152,7 +102,7 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
         </h2>
         <p className="band-lede">
           Organize tabs by Space, read two pages side by side, tuck every bar away in Compact Mode,
-          or jump straight to any view with <code>Ctrl+K</code>.
+          or press <code>Ctrl+K</code> and type what you need.
         </p>
       </div>
 
@@ -222,60 +172,6 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
           </button>
         </div>
       </div>
-
-      {/* Real Frosted Command Bar Modal (1 of at most 1 CSS backdrop-filter overlay on site) */}
-      <dialog
-        ref={cmdRef}
-        className="cmd-modal"
-        aria-label="Zendia Command Bar"
-        onClose={() => setCmdOpen(false)}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setCmdOpen(false);
-        }}
-      >
-        {cmdOpen && (
-          <div>
-            <div className="cmd-head">
-              <span className="cmd-prefix" aria-hidden="true">&gt;</span>
-              <input
-                autoFocus
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Try split, compact, or profiles"
-                aria-label="Filter Zendia interface views"
-              />
-              <button type="button" className="cmd-esc" onClick={() => setCmdOpen(false)}>
-                Close
-              </button>
-            </div>
-
-            <ul className="cmd-list">
-              {filtered.length === 0 ? (
-                <li className="cmd-empty">No matching view. Try “split”, “compact”, or “profiles”.</li>
-              ) : (
-                filtered.map((p, idx) => (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      className="cmd-row"
-                      onClick={() => {
-                        setActiveId(p.id);
-                        setCmdOpen(false);
-                        soundEngine.playLadder(idx);
-                      }}
-                    >
-                      <span className="cmd-row-num">{p.num}</span>
-                      <span className="cmd-row-name">{p.label}</span>
-                      {p.shortcut && <kbd>{p.shortcut}</kbd>}
-                    </button>
-                  </li>
-                ))
-              )}
-            </ul>
-          </div>
-        )}
-      </dialog>
     </section>
   );
 }

@@ -8,7 +8,6 @@ interface AgentsDeskProps {
 
 export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
   const [tab, setTab] = useState<'agents' | 'webchat'>('agents');
-  const [perm, setPerm] = useState<'pending' | 'allowed' | 'denied'>('pending');
 
   return (
     <section id="agents" className="agents-desk-section" aria-labelledby="agents-heading">
@@ -91,7 +90,7 @@ export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
           </div>
         </div>
 
-        {/* Right 42%: Narrative, interactive MCP permission check, and unboxed roster */}
+        {/* Right 42%: narrative and unboxed roster */}
         <div className="ad-detail-col">
           <h2 id="agents-heading" className="em-title">
             {tab === 'agents' ? (
@@ -112,43 +111,6 @@ export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
                 another AI subscription. Type <code>@</code> to share specific tabs, and approve or
                 stop actions with a single keystroke.
               </p>
-
-              {/* Compact interactive MCP permission preview */}
-              <div className="mcp-sim">
-                <div className="mcp-sim-top">
-                  <strong>CLAUDE CODE · PERMISSION CHECK</strong>
-                  <span className="mcp-status">
-                    {perm === 'pending'
-                      ? 'NEEDS YOU'
-                      : perm === 'allowed'
-                        ? 'APPROVED (1 TAB OPENED)'
-                        : 'STOPPED BY YOU'}
-                  </span>
-                </div>
-                <p>Allow Claude Code to open a reference link in a background tab?</p>
-                <div className="mcp-sim-actions">
-                  <button
-                    type="button"
-                    className={`mcp-btn${perm === 'denied' ? ' is-chosen' : ''}`}
-                    onClick={() => {
-                      setPerm('denied');
-                      soundEngine.playSelect(false);
-                    }}
-                  >
-                    Deny <kbd>n</kbd>
-                  </button>
-                  <button
-                    type="button"
-                    className={`mcp-btn is-primary${perm === 'allowed' ? ' is-chosen' : ''}`}
-                    onClick={() => {
-                      setPerm('allowed');
-                      soundEngine.playSelect(true);
-                    }}
-                  >
-                    Allow <kbd>y</kbd>
-                  </button>
-                </div>
-              </div>
 
               <dl className="roster-ledger">
                 {SUPPORTED_AGENTS.map((a) => (
