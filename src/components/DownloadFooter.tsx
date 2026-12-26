@@ -8,10 +8,12 @@ import {
   FREYA_URL,
   ISSUES_URL,
   LADYBIRD_URL,
-  LINUX_APPIMAGE,
   LINUX_APPIMAGE_URL,
+  LINUX_ARM_APPIMAGE_URL,
+  RELEASE_FILES,
   RELEASES_URL,
   REPO_URL,
+  WINDOWS_ARM_SETUP_URL,
   WINDOWS_SETUP_URL,
   ZENDIA_VERSION,
 } from '../data/zendiaData';
@@ -20,8 +22,11 @@ import { SendToComputer } from './SendToComputer';
 
 type PlatformId = 'linux' | 'windows' | 'source';
 
+// `uname -m` says x86_64 or aarch64, as the file names do.
+const LINUX_APPIMAGE_HERE = `Zendia-${ZENDIA_VERSION}-$(uname -m).AppImage`;
+
 const COMMANDS: Partial<Record<PlatformId, string>> = {
-  linux: `curl -LO ${LINUX_APPIMAGE_URL} && chmod +x ${LINUX_APPIMAGE}`,
+  linux: `curl -LO ${RELEASE_FILES}/${LINUX_APPIMAGE_HERE} && chmod +x ${LINUX_APPIMAGE_HERE}`,
   source:
     'git clone https://github.com/Planckify-Labs/cgx-webext.git && git clone https://github.com/Planckify-Labs/zendia-desktop.git && cd zendia-desktop && Zendia/Meta/zendia.py run',
 };
@@ -115,12 +120,15 @@ export function DownloadFooter({ theme }: { theme: 'light' | 'dark' }) {
                 <>
                   <p className="dd-desc">
                     One <strong>AppImage</strong> file that runs without installing. Needs Ubuntu 22.04
-                    or a system as new, and a 64-bit x86 processor.
+                    or a system as new. Choose ARM only if your computer has an ARM processor.
                   </p>
                   <div className="dd-actions">
                     <a href={LINUX_APPIMAGE_URL} className="arch-btn-primary">
                       <span>Download the AppImage</span>
                       <span className="arch-btn-meta">v{ZENDIA_VERSION}</span>
+                    </a>
+                    <a href={LINUX_ARM_APPIMAGE_URL} className="arch-btn-secondary">
+                      Download for ARM
                     </a>
                     <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-secondary">
                       All files and release notes
@@ -132,13 +140,17 @@ export function DownloadFooter({ theme }: { theme: 'light' | 'dark' }) {
               {platform === 'windows' && (
                 <>
                   <p className="dd-desc">
-                    An installer for 64-bit Windows 10 and 11. Removing Zendia later keeps your profile
+                    An installer for 64-bit Windows 10 and 11. Choose ARM only if your computer has an
+                    ARM processor, such as a Snapdragon laptop. Removing Zendia later keeps your profile
                     unless you choose to delete it too.
                   </p>
                   <div className="dd-actions">
                     <a href={WINDOWS_SETUP_URL} className="arch-btn-primary">
                       <span>Download the installer</span>
                       <span className="arch-btn-meta">v{ZENDIA_VERSION}</span>
+                    </a>
+                    <a href={WINDOWS_ARM_SETUP_URL} className="arch-btn-secondary">
+                      Download for ARM
                     </a>
                     <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-secondary">
                       All files and release notes

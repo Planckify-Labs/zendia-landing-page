@@ -1,15 +1,16 @@
 // Real verified Zendia product data, spaces, keymaps, benchmarks, privacy disclosures,
-// and release metadata sourced directly from Planckify-Labs/zendia-desktop (v0.2.5)
+// and release metadata sourced directly from Planckify-Labs/zendia-desktop (v0.2.6)
 // and Planckify-Labs/cgx-webext.
 
-export const ZENDIA_VERSION = '0.2.5';
+export const ZENDIA_VERSION = '0.2.6';
 export const REPO_URL = 'https://github.com/Planckify-Labs/zendia-desktop';
 export const RELEASES_URL = 'https://github.com/Planckify-Labs/zendia-desktop/releases';
-const RELEASE_FILES = `${RELEASES_URL}/download/v${ZENDIA_VERSION}`;
-export const LINUX_APPIMAGE = `Zendia-${ZENDIA_VERSION}-x86_64.AppImage`;
-export const LINUX_APPIMAGE_URL = `${RELEASE_FILES}/${LINUX_APPIMAGE}`;
+export const RELEASE_FILES = `${RELEASES_URL}/download/v${ZENDIA_VERSION}`;
+export const LINUX_APPIMAGE_URL = `${RELEASE_FILES}/Zendia-${ZENDIA_VERSION}-x86_64.AppImage`;
+export const LINUX_ARM_APPIMAGE_URL = `${RELEASE_FILES}/Zendia-${ZENDIA_VERSION}-aarch64.AppImage`;
 export const WINDOWS_SETUP = `Zendia-${ZENDIA_VERSION}-windows-x86_64-setup.exe`;
 export const WINDOWS_SETUP_URL = `${RELEASE_FILES}/${WINDOWS_SETUP}`;
+export const WINDOWS_ARM_SETUP_URL = `${RELEASE_FILES}/Zendia-${ZENDIA_VERSION}-windows-aarch64-setup.exe`;
 export const ISSUES_URL = 'https://github.com/Planckify-Labs/zendia-desktop/issues';
 export const CGX_WEBEXT_URL = 'https://github.com/Planckify-Labs/cgx-webext';
 export const LADYBIRD_URL = 'https://github.com/LadybirdBrowser/ladybird';
@@ -372,10 +373,10 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Is Zendia free, private, and available for my OS?',
-    a: 'Zendia is free and open source under the BSD-2-Clause license, with zero telemetry and no Zendia account. There are v0.2.5 downloads for Linux (Ubuntu 22.04 or as new) and Windows 10 and 11. There is no macOS download yet.',
+    a: 'Zendia is free and open source under the BSD-2-Clause license, with zero telemetry and no Zendia account. There are v0.2.6 downloads for Linux (Ubuntu 22.04 or as new) and Windows 10 and 11, each also for ARM processors. There is no macOS download yet.',
   },
   {
     q: 'Is Zendia ready to be my only browser?',
-    a: 'Not for everyone yet. Zendia is at version 0.2.5, and Ladybird, the engine it is built on, is still alpha software. Some sites won’t work and it can crash, so keep your current browser installed while you try it.',
+    a: 'Not for everyone yet. Zendia is at version 0.2.6, and Ladybird, the engine it is built on, is still alpha software. Some sites won’t work and it can crash, so keep your current browser installed while you try it.',
   },
 ];
