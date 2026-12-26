@@ -14,7 +14,6 @@ import { SendToComputer } from './SendToComputer';
 
 interface MonolithHeroProps {
   theme: 'light' | 'dark';
-  onOpenFilm: () => void;
 }
 
 type OpticPreset = 'crystal' | 'frost' | 'morph';
@@ -50,7 +49,7 @@ const DOWNLOAD_LABEL: Record<Exclude<Platform, 'mobile'>, string> = {
 // The most canvas pixels drawn per frame, so 4K screens stay smooth
 const PIXEL_BUDGET = 3_200_000;
 
-export function MonolithHero({ theme, onOpenFilm }: MonolithHeroProps) {
+export function MonolithHero({ theme }: MonolithHeroProps) {
   const [platform] = useState<Platform>(detectPlatform);
   const [preset, setPreset] = useState<OpticPreset>('crystal');
   const [webglReady, setWebglReady] = useState(false);
@@ -408,11 +407,6 @@ export function MonolithHero({ theme, onOpenFilm }: MonolithHeroProps) {
                 <span className="arch-btn-meta">v{ZENDIA_VERSION}</span>
               </a>
             )}
-
-            <button type="button" className="arch-btn-secondary" onClick={onOpenFilm}>
-              <span>Watch the film</span>
-              <span className="arch-btn-meta">1:30</span>
-            </button>
           </div>
 
           <div className="mh-micro-specs">

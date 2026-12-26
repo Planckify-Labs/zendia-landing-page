@@ -2161,8 +2161,7 @@
   background: #090a0e;
 }
 
-.lightbox-scroll img,
-.film-dialog video {
+.lightbox-scroll img {
   display: block;
   width: 100%;
   height: auto;
@@ -2475,7 +2474,7 @@
   }
 
   /* Wider than the screen on purpose: a shrunk desktop capture is unreadable, so it pans instead */
-  .lightbox-dialog:not(.film-dialog) .lightbox-scroll img {
+  .lightbox-scroll img {
     width: 860px;
     max-width: none;
     max-height: none;
