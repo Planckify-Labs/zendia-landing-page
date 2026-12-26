@@ -8,25 +8,35 @@ import {
   FREYA_URL,
   ISSUES_URL,
   LADYBIRD_URL,
+  LINUX_APPIMAGE,
+  LINUX_APPIMAGE_URL,
   RELEASES_URL,
   REPO_URL,
+  WINDOWS_SETUP_URL,
   ZENDIA_VERSION,
 } from '../data/zendiaData';
+import { detectPlatform } from '../lib/platform';
+import { SendToComputer } from './SendToComputer';
 
 type PlatformId = 'linux' | 'windows' | 'source';
 
+const COMMANDS: Partial<Record<PlatformId, string>> = {
+  linux: `curl -LO ${LINUX_APPIMAGE_URL} && chmod +x ${LINUX_APPIMAGE}`,
+  source:
+    'git clone https://github.com/Planckify-Labs/cgx-webext.git && git clone https://github.com/Planckify-Labs/zendia-desktop.git && cd zendia-desktop && Zendia/Meta/zendia.py run',
+};
+
 export function DownloadFooter() {
-  const [platform, setPlatform] = useState<PlatformId>('linux');
+  const [visitor] = useState(detectPlatform);
+  const [platform, setPlatform] = useState<PlatformId>(
+    visitor === 'windows' ? 'windows' : visitor === 'macos' ? 'source' : 'linux',
+  );
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
-  const command =
-    platform === 'linux'
-      ? `curl -LO ${RELEASES_URL}/latest/download/zendia-${ZENDIA_VERSION}-linux-x86_64.AppImage && chmod +x zendia-*.AppImage`
-      : platform === 'windows'
-        ? `Download zendia-setup-x86_64.exe from GitHub Releases (v${ZENDIA_VERSION})`
-        : 'git clone https://github.com/Planckify-Labs/zendia-desktop.git && cd zendia-desktop && Zendia/Meta/zendia.py run';
+  const command = COMMANDS[platform];
 
   const handleCopy = async () => {
+    if (!command) return;
     try {
       await navigator.clipboard.writeText(command);
       setCopyStatus('copied');
@@ -65,16 +75,23 @@ export function DownloadFooter() {
               Download <em>Zendia.</em>
             </h2>
             <p className="em-copy">
-              Free, open source under BSD-2-Clause, and built natively for your desktop. Pick your
-              platform below or inspect the source code on GitHub.
+              Free and open source under BSD-2-Clause, for Linux and Windows computers.
+              {visitor === 'macos' && ' There is no macOS download yet, but you can build it from source.'}
             </p>
+
+            {visitor === 'mobile' && (
+              <div className="dd-mobile-send">
+                <p>Zendia doesn’t run on phones or tablets. Open this page on your computer to install it.</p>
+                <SendToComputer />
+              </div>
+            )}
 
             <div className="browser-selector dd-plat-tabs" role="tablist" aria-label="Choose your platform">
               {(
                 [
-                  { id: 'linux', label: 'Linux (x86-64)' },
-                  { id: 'windows', label: 'Windows 10+' },
-                  { id: 'source', label: 'Build from Source' },
+                  { id: 'linux', label: 'Linux' },
+                  { id: 'windows', label: 'Windows' },
+                  { id: 'source', label: 'Source' },
                 ] as const
               ).map((p) => (
                 <button
@@ -97,16 +114,16 @@ export function DownloadFooter() {
               {platform === 'linux' && (
                 <>
                   <p className="dd-desc">
-                    Portable <strong>AppImage</strong> and <strong>.tar.gz</strong> builds targeting
-                    Ubuntu 22.04+ and Wayland/X11 (x86-64 with SSE4.2).
+                    One <strong>AppImage</strong> file that runs without installing. Needs Ubuntu 22.04
+                    or a system as new, and a 64-bit x86 processor.
                   </p>
                   <div className="dd-actions">
-                    <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-primary">
-                      <span>Download Linux Releases</span>
+                    <a href={LINUX_APPIMAGE_URL} className="arch-btn-primary">
+                      <span>Download the AppImage</span>
                       <span className="arch-btn-meta">v{ZENDIA_VERSION}</span>
                     </a>
-                    <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-secondary">
-                      View Release Notes
+                    <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-secondary">
+                      All files and release notes
                     </a>
                   </div>
                 </>
@@ -115,16 +132,16 @@ export function DownloadFooter() {
               {platform === 'windows' && (
                 <>
                   <p className="dd-desc">
-                    Native Windows 10/11 installer with zero-copy D3D12-to-ANGLE GPU texture sharing
-                    and native DirectWrite typography.
+                    An installer for 64-bit Windows 10 and 11. Removing Zendia later keeps your profile
+                    unless you choose to delete it too.
                   </p>
                   <div className="dd-actions">
-                    <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-primary">
-                      <span>Download Windows Installer</span>
+                    <a href={WINDOWS_SETUP_URL} className="arch-btn-primary">
+                      <span>Download the installer</span>
                       <span className="arch-btn-meta">v{ZENDIA_VERSION}</span>
                     </a>
-                    <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-secondary">
-                      View Release Notes
+                    <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-secondary">
+                      All files and release notes
                     </a>
                   </div>
                 </>
@@ -142,27 +159,29 @@ export function DownloadFooter() {
                       <span>Open GitHub Repository</span>
                     </a>
                     <a href={CGX_WEBEXT_URL} target="_blank" rel="noopener noreferrer" className="arch-btn-secondary">
-                      Inspect cgx-webext
+                      See cgx-webext
                     </a>
                   </div>
                 </>
               )}
 
-              <div className="dd-cli-box">
-                <code>{command}</code>
-                <button
-                  type="button"
-                  className="dd-copy-btn"
-                  onClick={handleCopy}
-                  aria-label="Copy install command"
-                >
-                  {copyStatus === 'copied'
-                    ? 'Copied'
-                    : copyStatus === 'error'
-                      ? 'Select to copy'
-                      : 'Copy'}
-                </button>
-              </div>
+              {command && (
+                <div className="dd-cli-box">
+                  <code>{command}</code>
+                  <button
+                    type="button"
+                    className="dd-copy-btn"
+                    onClick={handleCopy}
+                    aria-label="Copy install command"
+                  >
+                    {copyStatus === 'copied'
+                      ? 'Copied'
+                      : copyStatus === 'error'
+                        ? 'Select to copy'
+                        : 'Copy'}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 

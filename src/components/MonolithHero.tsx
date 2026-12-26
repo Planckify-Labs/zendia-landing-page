@@ -1,45 +1,66 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PlaybackState } from '../audio/soundEngine';
-import { RELEASES_URL, ZENDIA_VERSION } from '../data/zendiaData';
+import { ZENDIA_VERSION } from '../data/zendiaData';
 import { soundEngine } from '../audio/soundEngine';
+import { detectPlatform, type Platform } from '../lib/platform';
 import {
   BLUR_FRAG,
   buildMipTriplet,
   createProgram,
   FULLSCREEN_VERT,
   LIQUID_GLASS_FRAG,
-  type MipTriplet,
+  type LiveMip,
 } from '../shaders/liquidGlassWebGL';
+import { SendToComputer } from './SendToComputer';
 
 interface MonolithHeroProps {
   theme: 'light' | 'dark';
-  audioState: PlaybackState;
-  onToggleMusic: () => void;
+  onOpenFilm: () => void;
 }
 
 type OpticPreset = 'crystal' | 'frost' | 'morph';
-type DetectedOS = 'linux' | 'windows' | 'macos';
 
-const PRESET_VALUES: Record<OpticPreset, { label: string; clarity: number; bowlRound: number; split: number; ior: string }> = {
-  crystal: { label: 'Crystal Clear', clarity: 0.9, bowlRound: 0.0, split: 0.22, ior: '1.52' },
-  frost: { label: 'Satin Frost', clarity: 0.26, bowlRound: 0.0, split: 0.14, ior: '1.46' },
-  morph: { label: 'Water Drop', clarity: 0.84, bowlRound: 1.0, split: 0.28, ior: '1.54' },
+const PRESET_VALUES: Record<OpticPreset, { label: string; clarity: number; bowlRound: number; split: number }> = {
+  crystal: { label: 'Clear', clarity: 0.9, bowlRound: 0.0, split: 0.22 },
+  frost: { label: 'Frost', clarity: 0.26, bowlRound: 0.0, split: 0.14 },
+  morph: { label: 'Drop', clarity: 0.84, bowlRound: 1.0, split: 0.28 },
 };
 
-function detectOS(): DetectedOS {
-  if (typeof navigator === 'undefined') return 'linux';
-  const ua = navigator.userAgent;
-  if (/Windows/i.test(ua)) return 'windows';
-  if (/Macintosh|Mac OS X/i.test(ua)) return 'macos';
-  return 'linux';
-}
+// Recorded in the app by release-video/projects/launch/capture
+const FOOTAGE = {
+  light: {
+    src: '/film/hero-day.mp4',
+    poster: '/film/hero-day.webp',
+    alt: 'Zendia open on a page covered in ads, which disappear one by one',
+    caption: 'Recorded in Zendia: clearing the ads off a page',
+  },
+  dark: {
+    src: '/film/hero-night.mp4',
+    poster: '/film/hero-night.webp',
+    alt: 'Zendia at night with Vim mode on, jumping to links from the keyboard',
+    caption: 'Recorded in Zendia: jumping to a link from the keyboard',
+  },
+} as const;
 
-export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroProps) {
-  const [os, setOs] = useState<DetectedOS>('linux');
+const DOWNLOAD_LABEL: Record<Exclude<Platform, 'mobile'>, string> = {
+  linux: 'Download for Linux',
+  windows: 'Download for Windows',
+  macos: 'Build Zendia on macOS',
+};
+
+// The most canvas pixels drawn per frame, so 4K screens stay smooth
+const PIXEL_BUDGET = 3_200_000;
+
+export function MonolithHero({ theme, onOpenFilm }: MonolithHeroProps) {
+  const [platform] = useState<Platform>(detectPlatform);
   const [preset, setPreset] = useState<OpticPreset>('crystal');
   const [webglReady, setWebglReady] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  const [paused, setPaused] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const optsRef = useRef({
     night: theme === 'dark' ? 1 : 0,
@@ -47,13 +68,30 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
   });
 
   useEffect(() => {
-    setOs(detectOS());
-  }, []);
-
-  useEffect(() => {
     optsRef.current.night = theme === 'dark' ? 1 : 0;
     optsRef.current.preset = preset;
   }, [theme, preset]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    io.observe(stage);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (paused || !onScreen) {
+      video.pause();
+      return;
+    }
+    // Some phones refuse autoplay in power saving mode, so fall back to the Play button.
+    video.play().catch((err: DOMException) => {
+      if (err.name === 'NotAllowedError') setPaused(true);
+    });
+  }, [paused, onScreen, theme]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -77,8 +115,8 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
     gl.bindVertexArray(vao);
 
     let disposed = false;
-    let dayMip: MipTriplet | null = null;
-    let nightMip: MipTriplet | null = null;
+    let dayMip: LiveMip | null = null;
+    let nightMip: LiveMip | null = null;
 
     const loadImg = (src: string) =>
       new Promise<HTMLImageElement>((resolve, reject) => {
@@ -89,21 +127,20 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
         img.src = src;
       });
 
-    Promise.all([loadImg('/art/prism-hero-light.webp'), loadImg('/art/prism-hero-dark.webp')])
+    Promise.all([loadImg(FOOTAGE.light.poster), loadImg(FOOTAGE.dark.poster)])
       .then(([dImg, nImg]) => {
         if (disposed) return;
         dayMip = buildMipTriplet(gl, blurProg, dImg);
         nightMip = buildMipTriplet(gl, blurProg, nImg);
-        setWebglReady(true);
       })
       .catch(() => {});
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ptr = {
-      x: 0.64,
-      y: 0.48,
-      tx: 0.64,
-      ty: 0.48,
+      x: 0.28,
+      y: 0.32,
+      tx: 0.28,
+      ty: 0.32,
       vx: 0,
       vy: 0,
       inside: false,
@@ -115,8 +152,8 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
 
     const setFromEvent = (e: PointerEvent) => {
       const r = stage.getBoundingClientRect();
-      ptr.tx = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / Math.max(r.width, 1)));
-      ptr.ty = Math.max(0.12, Math.min(0.88, (e.clientY - r.top) / Math.max(r.height, 1)));
+      ptr.tx = Math.max(0.04, Math.min(0.96, (e.clientX - r.left) / Math.max(r.width, 1)));
+      ptr.ty = Math.max(0.06, Math.min(0.94, (e.clientY - r.top) / Math.max(r.height, 1)));
     };
 
     const onMove = (e: PointerEvent) => {
@@ -140,6 +177,7 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
     stage.addEventListener('pointermove', onMove, { passive: true });
     stage.addEventListener('pointerdown', onDown);
     stage.addEventListener('pointerleave', onLeave);
+    stage.addEventListener('pointercancel', onLeave);
 
     const u = {
       uUnderDay: gl.getUniformLocation(glassProg, 'uUnderDay'),
@@ -182,6 +220,9 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
     let bowlRoundSmooth = PRESET_VALUES[optsRef.current.preset].bowlRound;
     let splitSmooth = PRESET_VALUES[optsRef.current.preset].split;
     let lastTime = performance.now();
+    let shownVideo: HTMLVideoElement | null = null;
+    let shownAt = -1;
+    let drewOnce = false;
     let rafId = 0;
 
     const frame = (now: number) => {
@@ -194,7 +235,11 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2,
+        Math.sqrt(PIXEL_BUDGET / Math.max(sr.width * sr.height, 1)),
+      );
       const cw = Math.max(1, Math.round(sr.width * dpr));
       const ch = Math.max(1, Math.round(sr.height * dpr));
       if (canvas.width !== cw || canvas.height !== ch) {
@@ -202,10 +247,17 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
         canvas.height = ch;
       }
 
+      const video = videoRef.current;
+      if (video && video.readyState >= 2 && (video !== shownVideo || video.currentTime !== shownAt)) {
+        shownVideo = video;
+        shownAt = video.currentTime;
+        (video.dataset.theme === 'dark' ? nightMip : dayMip).update(video);
+      }
+
       if (!ptr.inside && !reduceMotion) {
         const t = now * 0.0007;
-        ptr.tx = 0.56 + Math.cos(t) * 0.16;
-        ptr.ty = 0.48 + Math.sin(t * 1.25) * 0.1;
+        ptr.tx = 0.24 + Math.cos(t) * 0.09;
+        ptr.ty = 0.36 + Math.sin(t * 1.25) * 0.12;
       }
 
       const k = ptr.inside ? 170 : 75;
@@ -224,11 +276,11 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
       ptr.strength += ((ptr.inside ? 0.92 : 0.32) - ptr.strength) * damp;
 
       const minDim = Math.min(cw, ch);
-      const bowlRadius = minDim * 0.24;
-      const bowlCx = cw * 0.37;
-      const bowlCy = ch * 0.51;
+      const bowlRadius = minDim * 0.15;
+      const bowlCx = cw * 0.16;
+      const bowlCy = ch * 0.42;
 
-      const dropR = minDim * 0.145;
+      const dropR = minDim * 0.1;
       const speed = Math.min(2.2, Math.hypot(ptr.vx, ptr.vy));
       const stretch = 1 + speed * 0.14;
 
@@ -262,7 +314,8 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
       gl.uniform1f(u.uDpr, dpr);
       gl.uniform1f(u.uNightMix, nightMix);
       gl.uniform1f(u.uHueShift, 0);
-      gl.uniform2f(u.uImgAspect, dayMip.aspect, 0.5);
+      // Anchored to the top edge, so a short stage keeps the address bar in view
+      gl.uniform2f(u.uImgAspect, dayMip.aspect, 0);
       gl.uniform1f(u.uParallaxY, 0);
 
       gl.uniform1i(u.uCount, 1);
@@ -275,11 +328,11 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
       gl.uniform1f(u.uBowlRounded, bowlRoundSmooth);
       gl.uniform1f(u.uBowlGlassy, claritySmooth);
 
-      gl.uniform1f(u.uMerge, 62.0 * dpr);
+      gl.uniform1f(u.uMerge, minDim * 0.09);
       gl.uniform1f(u.uBevel, 36.0);
       gl.uniform1f(u.uReach, 1.85);
       gl.uniform1f(u.uSplit, splitSmooth);
-      gl.uniform1f(u.uSaturation, 1.68);
+      gl.uniform1f(u.uSaturation, 1.3);
       gl.uniform1f(u.uRim, 0.84 - 0.16 * nightMix);
       gl.uniform1f(u.uShade, 0.12 + 0.12 * nightMix);
       gl.uniform1f(u.uFall, 0.18 + 0.1 * nightMix);
@@ -299,6 +352,10 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
       gl.uniform1f(u.uDrawBg, 1.0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!drewOnce) {
+        drewOnce = true;
+        setWebglReady(true);
+      }
     };
 
     rafId = window.requestAnimationFrame(frame);
@@ -309,39 +366,25 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
       stage.removeEventListener('pointermove', onMove);
       stage.removeEventListener('pointerdown', onDown);
       stage.removeEventListener('pointerleave', onLeave);
+      stage.removeEventListener('pointercancel', onLeave);
       gl.deleteProgram(blurProg);
       gl.deleteProgram(glassProg);
       gl.deleteVertexArray(vao);
-      const delMip = (m: MipTriplet | null) => {
-        if (!m) return;
-        gl.deleteTexture(m.under);
-        gl.deleteTexture(m.haze);
-        gl.deleteTexture(m.frost);
-      };
-      delMip(dayMip);
-      delMip(nightMip);
+      dayMip?.dispose();
+      nightMip?.dispose();
     };
   }, []);
 
-  const primaryLabel =
-    os === 'windows'
-      ? 'Download for Windows'
-      : os === 'macos'
-        ? 'Get Zendia on GitHub'
-        : 'Download for Linux';
-
-  const curSpec = PRESET_VALUES[preset];
-  const playing = audioState === 'playing';
+  const footage = FOOTAGE[theme];
 
   return (
     <section id="top" className="monolith-hero" aria-labelledby="hero-heading">
-      {/* Upper Swiss Architectural Split (70 / 30 hairline grid, Monolith & VERSEATILE grammar) */}
       <div className="mh-head-grid">
         <div className="mh-title-cell">
           <div className="mh-meta-strip">
             <span>PLANCKIFY LABS</span>
             <span>LADYBIRD ENGINE + RUST</span>
-            <span>FREE &amp; OPEN SOURCE · ZERO TELEMETRY</span>
+            <span>FREE &amp; OPEN SOURCE</span>
           </div>
           <h1 id="hero-heading" className="mh-display">
             THE WEB,
@@ -352,87 +395,83 @@ export function MonolithHero({ theme, audioState, onToggleMusic }: MonolithHeroP
 
         <div className="mh-action-cell">
           <p className="mh-promise">
-            A fast, quiet browser built from scratch. Blocks ads from your first tab, runs Chrome
-            and Firefox extensions, brings your bookmarks over in seconds, and opens in{' '}
-            <strong>176.2 ms</strong>.
+            A fast, quiet browser with no tracking and no account. It blocks ads from your first
+            tab, runs Chrome and Firefox extensions, and brings your bookmarks with you.
           </p>
 
           <div className="mh-actions">
-            <a
-              href={os === 'macos' ? RELEASES_URL : '#download'}
-              target={os === 'macos' ? '_blank' : undefined}
-              rel={os === 'macos' ? 'noopener noreferrer' : undefined}
-              className="arch-btn-primary"
-            >
-              <span>{primaryLabel}</span>
-              <span className="arch-btn-meta">v{ZENDIA_VERSION}</span>
-            </a>
+            {platform === 'mobile' ? (
+              <SendToComputer />
+            ) : (
+              <a href="#download" className="arch-btn-primary">
+                <span>{DOWNLOAD_LABEL[platform]}</span>
+                <span className="arch-btn-meta">v{ZENDIA_VERSION}</span>
+              </a>
+            )}
 
-            <button type="button" className="arch-btn-secondary" onClick={onToggleMusic}>
-              <span>
-                {audioState === 'loading'
-                  ? 'Loading audio...'
-                  : audioState === 'error'
-                    ? 'Tap to allow sound'
-                    : playing
-                      ? 'Pause ambient score'
-                      : 'Hear ambient score'}
-              </span>
+            <button type="button" className="arch-btn-secondary" onClick={onOpenFilm}>
+              <span>Watch the film</span>
+              <span className="arch-btn-meta">1:30</span>
             </button>
           </div>
 
           <div className="mh-micro-specs">
-            <span>176.2 MS COLD START</span>
-            <span>121.4 MB AT REST</span>
-            <span>UBLOCK BUILT IN</span>
+            <span>FOR LINUX AND WINDOWS</span>
+            <span>378 MS COLD START</span>
           </div>
         </div>
       </div>
 
-      {/* Lower Full-Bleed Live GPU WebGL2 Optical Crystal Stage */}
-      <div
-        ref={stageRef}
-        className="mh-optical-stage"
-        role="application"
-        aria-label="Live WebGL2 Liquid Glass refraction stage. Move cursor across the studio optics to bend light and merge the crystal drop with Zendia's logo bowl."
-      >
+      {/* Real footage of Zendia, bent live by its own glass shader */}
+      <div ref={stageRef} className="mh-optical-stage" role="img" aria-label={footage.alt}>
         <img
-          src={theme === 'dark' ? '/art/prism-hero-dark.webp' : '/art/prism-hero-light.webp'}
-          alt="Precision curved optical glass half-disc lens and crystal sphere refracting spectral light on studio stone"
-          width={1344}
-          height={756}
+          src={footage.poster}
+          alt=""
+          width={1600}
+          height={900}
           fetchPriority="high"
           decoding="async"
           className="mh-stage-fallback"
         />
+        <video
+          key={theme}
+          ref={videoRef}
+          data-theme={theme}
+          src={footage.src}
+          poster={footage.poster}
+          className="mh-stage-fallback"
+          muted
+          loop
+          playsInline
+          preload={paused ? 'none' : 'auto'}
+          tabIndex={-1}
+        />
         <canvas ref={canvasRef} className={`mh-stage-canvas${webglReady ? ' is-ready' : ''}`} />
       </div>
 
-      {/* Architectural Optical Telemetry & Live Mode Rail */}
       <div className="mh-telemetry-bar">
-        <div className="mh-telemetry-readout">
-          <span className="mh-tel-key">LIQUID GLASS OPTICS</span>
-          <span>{webglReady ? 'LIVE WEBGL2' : 'STUDIO VIEW'}</span>
-          <span>IOR {curSpec.ior}</span>
-          <span>PRISM {Math.round(curSpec.split * 100)}%</span>
-          <span className="mh-tel-hint">MOVE OR CLICK TO BEND LIGHT</span>
-        </div>
+        <p className="mh-caption">{footage.caption}</p>
 
-        <div className="mh-preset-group" role="group" aria-label="Optical lens mode">
-          {(Object.keys(PRESET_VALUES) as OpticPreset[]).map((key) => (
-            <button
-              key={key}
-              type="button"
-              className={`mh-preset-btn${preset === key ? ' is-active' : ''}`}
-              aria-pressed={preset === key}
-              onClick={() => {
-                setPreset(key);
-                soundEngine.playSelect(true);
-              }}
-            >
-              {PRESET_VALUES[key].label}
-            </button>
-          ))}
+        <div className="mh-stage-controls">
+          <button type="button" className="mh-pause-btn" onClick={() => setPaused((p) => !p)}>
+            {paused ? 'Play' : 'Pause'}
+          </button>
+          <div className="mh-preset-group" role="group" aria-label="Glass finish">
+            {(Object.keys(PRESET_VALUES) as OpticPreset[]).map((key) => (
+              <button
+                key={key}
+                type="button"
+                className={`mh-preset-btn${preset === key ? ' is-active' : ''}`}
+                aria-pressed={preset === key}
+                onClick={() => {
+                  setPreset(key);
+                  soundEngine.playSelect(true);
+                }}
+              >
+                {PRESET_VALUES[key].label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -33,10 +33,12 @@ export function Lightbox({ image, onClose }: LightboxProps) {
           <div className="lightbox-bar">
             <figcaption>{image.alt}</figcaption>
             <button type="button" className="lightbox-close" onClick={onClose} aria-label="Close image preview">
-              Close (Esc)
+              Close
             </button>
           </div>
-          <img src={image.src} alt={image.alt} />
+          <div className="lightbox-scroll">
+            <img src={image.src} alt={image.alt} />
+          </div>
         </figure>
       )}
     </dialog>

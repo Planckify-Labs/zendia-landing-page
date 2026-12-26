@@ -9,7 +9,7 @@ import {
   createProgram,
   FULLSCREEN_VERT,
   LIQUID_GLASS_FRAG,
-  type MipTriplet,
+  type LiveMip,
 } from '../shaders/liquidGlassWebGL';
 
 interface CraftBenchProps {
@@ -44,8 +44,8 @@ function ShaderSandbox({ theme }: { theme: 'light' | 'dark' }) {
     gl.bindVertexArray(vao);
 
     let disposed = false;
-    let dayMip: MipTriplet | null = null;
-    let nightMip: MipTriplet | null = null;
+    let dayMip: LiveMip | null = null;
+    let nightMip: LiveMip | null = null;
 
     const loadImg = (src: string) =>
       new Promise<HTMLImageElement>((res, rej) => {
@@ -239,14 +239,8 @@ function ShaderSandbox({ theme }: { theme: 'light' | 'dark' }) {
       gl.deleteProgram(blurProg);
       gl.deleteProgram(glassProg);
       gl.deleteVertexArray(vao);
-      const del = (m: MipTriplet | null) => {
-        if (!m) return;
-        gl.deleteTexture(m.under);
-        gl.deleteTexture(m.haze);
-        gl.deleteTexture(m.frost);
-      };
-      del(dayMip);
-      del(nightMip);
+      dayMip?.dispose();
+      nightMip?.dispose();
     };
   }, []);
 
@@ -355,7 +349,7 @@ export function CraftBench({ theme, onOpenLightbox }: CraftBenchProps) {
               soundEngine.playSelect(true);
             }}
           >
-            01 · Vim Mode &amp; Mascots
+            Vim mode
           </button>
           <button
             type="button"
@@ -367,7 +361,7 @@ export function CraftBench({ theme, onOpenLightbox }: CraftBenchProps) {
               soundEngine.playSelect(true);
             }}
           >
-            02 · Liquid Glass Optics
+            Liquid Glass
           </button>
         </div>
       </div>
@@ -410,7 +404,7 @@ export function CraftBench({ theme, onOpenLightbox }: CraftBenchProps) {
               </div>
 
               <div className="chamber-hud-foot">
-                <span>CLICK MASCOT TO HOP &amp; CYCLE MODE</span>
+                <span>PRESS THE MASCOT TO CHANGE MODE</span>
                 <div className="chamber-actions">
                   <button
                     type="button"
@@ -523,6 +517,8 @@ export function CraftBench({ theme, onOpenLightbox }: CraftBenchProps) {
                   <img
                     src="/screenshots/vim.webp"
                     alt="Zendia Night space with Vim mode and Pip mascot active in the corner"
+                    width={1920}
+                    height={1200}
                     loading="lazy"
                     decoding="async"
                   />
@@ -534,7 +530,7 @@ export function CraftBench({ theme, onOpenLightbox }: CraftBenchProps) {
                     }
                     aria-label="Enlarge Vim mode desktop capture"
                   />
-                  <span className="shot-zoom-hint" aria-hidden="true">Zoom</span>
+                  <span className="shot-zoom-hint" aria-hidden="true">Enlarge</span>
                 </div>
                 <figcaption>FIG 03.A · Night space + Pip corner indicator</figcaption>
               </figure>
@@ -544,6 +540,8 @@ export function CraftBench({ theme, onOpenLightbox }: CraftBenchProps) {
                   <img
                     src="/screenshots/command-bar.webp"
                     alt="Zendia floating Liquid Glass Command Bar filtering Split View and Space actions"
+                    width={1920}
+                    height={1200}
                     loading="lazy"
                     decoding="async"
                   />
@@ -555,7 +553,7 @@ export function CraftBench({ theme, onOpenLightbox }: CraftBenchProps) {
                     }
                     aria-label="Enlarge Command Bar desktop capture"
                   />
-                  <span className="shot-zoom-hint" aria-hidden="true">Zoom</span>
+                  <span className="shot-zoom-hint" aria-hidden="true">Enlarge</span>
                 </div>
                 <figcaption>FIG 03.B · Unified Command Bar &amp; typed actions</figcaption>
               </figure>

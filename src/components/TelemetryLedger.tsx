@@ -61,8 +61,8 @@ export function TelemetryLedger({ onOpenLightbox }: TelemetryLedgerProps) {
           Fast to open. <em>Light on your desk.</em>
         </h2>
         <p className="band-lede">
-          Downloads, Torrents, Extensions, Sync, and Coding Agents stay asleep at zero RAM until you
-          open them. Every network request Zendia can make is listed right below.
+          Downloads, torrents, sync, and coding agents stay asleep until you use them. Everything
+          Zendia contacts by itself is listed below.
         </p>
       </div>
 
@@ -117,6 +117,8 @@ export function TelemetryLedger({ onOpenLightbox }: TelemetryLedgerProps) {
             <img
               src="/screenshots/memory-youtube.webp"
               alt="Windows Task Manager capture showing Zendia using 129.5 MB RAM and 0.2% CPU on YouTube"
+              width={1630}
+              height={598}
               loading="lazy"
               decoding="async"
             />
@@ -131,24 +133,25 @@ export function TelemetryLedger({ onOpenLightbox }: TelemetryLedgerProps) {
               }
               aria-label="Inspect Windows Task Manager memory screenshot fullscreen"
             />
-            <span className="shot-zoom-hint" aria-hidden="true">Inspect fullscreen</span>
+            <span className="shot-zoom-hint" aria-hidden="true">Enlarge</span>
           </div>
 
           <h3 className="tel-proof-title">129.5 MB on YouTube · 0.2% CPU</h3>
           <p className="tel-proof-copy">
-            Recorded on an AMD Ryzen 7 8845HS (12 GB RAM, Linux 7.3.7, KWin Wayland 1600×1000) via
-            Zendia’s own frame and startup profiler (<code>ZENDIA_PERF_LOG</code>).
+            One YouTube tab open on Windows, as Task Manager shows it. Pages differ, and memory grows
+            with every tab you open.
           </p>
 
           <details className="tel-colophon">
             <summary>
-              <span>Inspect full reproducible benchmark harness</span>
+              <span>How the numbers above were measured</span>
               <span aria-hidden="true">+</span>
             </summary>
             <p>
-              Medians from <code>Tests/Performance/Results/2026-12-25-round6.json</code> on mains
-              power-saver profile with a fresh profile, Vim mode off, and no extensions. Read the
-              methodology in{' '}
+              Medians from <code>Tests/Performance/Results/2026-12-25-round7.json</code>, on an AMD
+              Ryzen 7 8845HS with 12 GB of RAM, Linux 7.3.7, plugged in, in power-saver mode. New
+              profile, Vim mode off, no extensions, ad blocking off. The percentages compare with
+              Zendia’s own build before tuning, not with other browsers. The method is in{' '}
               <a
                 href={`${REPO_URL}/blob/dev/Zendia/Documentation/Performance.md`}
                 target="_blank"
@@ -164,7 +167,7 @@ export function TelemetryLedger({ onOpenLightbox }: TelemetryLedgerProps) {
 
         <div className="tel-proof-right">
           <div className="tel-priv-head">
-            <p className="tel-col-kicker">EVERY NETWORK CONNECTION · DISCLOSED PLAINLY</p>
+            <p className="tel-col-kicker">WHAT ZENDIA CONTACTS BY ITSELF</p>
             <button
               type="button"
               className="ex-zoom-link"
@@ -172,13 +175,14 @@ export function TelemetryLedger({ onOpenLightbox }: TelemetryLedgerProps) {
                 onOpenLightbox('/screenshots/sync.webp', 'Optional end-to-end encrypted Firefox Sync in Zendia')
               }
             >
-              Inspect Sync UI
+              See Firefox Sync
             </button>
           </div>
 
           <p className="tel-priv-lead">
             No Zendia analytics, no Zendia account, and no Zendia proxy servers. History, bookmarks,
-            tabs, and passwords stay in your local profile and OS keychain.
+            tabs, and passwords stay on your computer. Sites you visit, Firefox Sync, extensions,
+            agents, and web chats connect only when you use them.
           </p>
 
           <ul className="tel-disclosure-list">

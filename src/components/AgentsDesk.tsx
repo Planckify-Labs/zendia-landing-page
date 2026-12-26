@@ -29,7 +29,7 @@ export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
               soundEngine.playSelect(true);
             }}
           >
-            01 · Coding Agents (MCP)
+            Coding agents
           </button>
           <button
             type="button"
@@ -41,7 +41,7 @@ export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
               soundEngine.playSelect(true);
             }}
           >
-            02 · Web Chat Side Panel
+            Web chat
           </button>
         </div>
       </div>
@@ -59,7 +59,7 @@ export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
               }
               aria-hidden={tab !== 'agents'}
               className={`crossfade-img${tab === 'agents' ? ' is-shown' : ''}`}
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             <img
@@ -71,7 +71,7 @@ export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
               }
               aria-hidden={tab !== 'webchat'}
               className={`crossfade-img${tab === 'webchat' ? ' is-shown' : ''}`}
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             <button
@@ -87,7 +87,7 @@ export function AgentsDesk({ onOpenLightbox }: AgentsDeskProps) {
               }
               aria-label="Inspect AI side panel screenshot fullscreen"
             />
-            <span className="shot-zoom-hint" aria-hidden="true">Click to enlarge</span>
+            <span className="shot-zoom-hint" aria-hidden="true">Enlarge</span>
           </div>
         </div>
 

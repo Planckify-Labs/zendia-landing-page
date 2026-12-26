@@ -5,6 +5,11 @@
 export const ZENDIA_VERSION = '0.2.5';
 export const REPO_URL = 'https://github.com/Planckify-Labs/zendia-desktop';
 export const RELEASES_URL = 'https://github.com/Planckify-Labs/zendia-desktop/releases';
+const RELEASE_FILES = `${RELEASES_URL}/download/v${ZENDIA_VERSION}`;
+export const LINUX_APPIMAGE = `Zendia-${ZENDIA_VERSION}-x86_64.AppImage`;
+export const LINUX_APPIMAGE_URL = `${RELEASE_FILES}/${LINUX_APPIMAGE}`;
+export const WINDOWS_SETUP = `Zendia-${ZENDIA_VERSION}-windows-x86_64-setup.exe`;
+export const WINDOWS_SETUP_URL = `${RELEASE_FILES}/${WINDOWS_SETUP}`;
 export const ISSUES_URL = 'https://github.com/Planckify-Labs/zendia-desktop/issues';
 export const CGX_WEBEXT_URL = 'https://github.com/Planckify-Labs/cgx-webext';
 export const LADYBIRD_URL = 'https://github.com/LadybirdBrowser/ladybird';
@@ -241,7 +246,8 @@ export const EVERYDAY_ESSENTIALS = [
   },
 ];
 
-// Real verified benchmarks from Zendia/Documentation/Performance.md (Dec 25, 2026, Round 6)
+// Real verified benchmarks from Zendia/Documentation/Performance.md (Dec 25, 2026, Round 7).
+// Round 6's cold start (176.2 ms) read files that were still in memory, so it must not be quoted
 export interface BenchmarkItem {
   metric: string;
   headline: string;
@@ -259,39 +265,39 @@ export interface BenchmarkItem {
 export const BENCHMARKS: BenchmarkItem[] = [
   {
     metric: 'Cold launch to first frame',
-    headline: 'Opens faster than a blink',
-    numericValue: 176.2,
+    headline: 'Opens in under 0.4 seconds',
+    numericValue: 378.4,
     decimals: 1,
-    value: '176.2',
+    value: '378.4',
     unit: 'ms',
-    baseline: '626.3 ms before',
-    delta: '-71.9%',
-    context: 'Ready for your first keystroke in 184.2 ms with zero startup stutter.',
-    ratio: 0.28,
+    baseline: '626.3 ms before tuning',
+    delta: '-39.6%',
+    context: 'Answers your first keystroke after 392.1 ms. A warm start shows its first frame in 166.9 ms.',
+    ratio: 0.6,
   },
   {
-    metric: 'Memory at rest',
+    metric: 'Memory with an empty window',
     headline: 'Leaves room for everything else',
-    numericValue: 121.4,
+    numericValue: 113.0,
     decimals: 1,
-    value: '121.4',
+    value: '113.0',
     unit: 'MB',
-    baseline: '339.5 MB · 11 procs',
-    delta: '-64.2%',
-    context: 'Only 2 processes running at rest with 0.2% idle CPU.',
-    ratio: 0.36,
+    baseline: '339.5 MB before tuning',
+    delta: '-66.7%',
+    context: 'Two processes and 0.1% of one CPU core while idle.',
+    ratio: 0.33,
   },
   {
     metric: 'Command bar typing response',
     headline: 'Instant search across every tab',
-    numericValue: 9.2,
+    numericValue: 6.7,
     decimals: 1,
-    value: '9.2',
+    value: '6.7',
     unit: 'ms',
-    baseline: '18.6 ms before',
-    delta: '-50.9%',
-    context: 'Zero dropped frames while filtering open tabs, folders, and actions.',
-    ratio: 0.49,
+    baseline: '18.6 ms before tuning',
+    delta: '-63.8%',
+    context: 'No late frames while typing in the command bar.',
+    ratio: 0.36,
   },
   {
     metric: '500 unloaded tabs in 25 folders',
@@ -301,9 +307,9 @@ export const BENCHMARKS: BenchmarkItem[] = [
     decimals: 1,
     value: '+19.2',
     unit: 'MB',
-    baseline: '+133.9 MB before',
+    baseline: '+133.9 MB before tuning',
     delta: '-85.7%',
-    context: 'Keep whole research projects organized without draining battery or RAM.',
+    context: 'Keep whole research projects in the sidebar without loading every page.',
     ratio: 0.14,
   },
 ];
@@ -312,28 +318,38 @@ export const BENCHMARKS: BenchmarkItem[] = [
 export const PRIVACY_CONNECTIONS = [
   {
     what: 'Search suggestions',
-    who: 'Your chosen search engine (off in private windows)',
+    who: 'Your search engine, off in private windows',
     control: 'Settings > Search: "Show search suggestions"',
   },
   {
-    what: 'uBlock Origin & content blocker lists',
-    who: 'addons.mozilla.org & filter list hosts (once a day)',
-    control: 'Turn off the Shield or built-in content blocker in Settings',
+    what: 'Update check, every 12 hours',
+    who: 'GitHub',
+    control: 'Cannot be turned off yet. You choose whether updates install by themselves',
   },
   {
-    what: 'Known password breach check',
-    who: 'Mozilla public breach list (compared locally on your device)',
+    what: 'uBlock Origin, installed on first start and updated',
+    who: 'addons.mozilla.org',
+    control: 'Turn off the Shield',
+  },
+  {
+    what: 'Ad and tracker lists, once a day',
+    who: 'The lists’ own servers, such as easylist.to',
+    control: 'Settings > Privacy & Security: "Built-in content blocker"',
+  },
+  {
+    what: 'Known password breaches, once a day',
+    who: 'Mozilla (compared on your computer)',
     control: 'Settings > Passwords and Autofill',
   },
   {
-    what: 'Optional video download helpers (yt-dlp, ffmpeg, deno)',
-    who: 'GitHub releases (only when missing or checking updates)',
+    what: 'Video download helpers, when missing',
+    who: 'GitHub (yt-dlp, ffmpeg, deno)',
     control: 'Downloads > Video settings',
   },
   {
-    what: 'Optional Firefox Sync',
-    who: 'Mozilla servers (encrypted on your computer first, opt-in only)',
-    control: 'Off unless you explicitly sign in under Settings > Sync',
+    what: 'Widevine, when a site asks to play protected video',
+    who: 'Google, then daily updates',
+    control: 'Settings, search for "DRM"',
   },
 ];
 
@@ -356,6 +372,10 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Is Zendia free, private, and available for my OS?',
-    a: 'Zendia is free and open source under the BSD-2-Clause license, with zero telemetry and no Zendia account. Native v0.2.5 builds ship for Linux (Ubuntu 22.04+ AppImage and tarball) and Windows 10/11, with macOS packaging in progress on GitHub.',
+    a: 'Zendia is free and open source under the BSD-2-Clause license, with zero telemetry and no Zendia account. There are v0.2.5 downloads for Linux (Ubuntu 22.04 or as new) and Windows 10 and 11. There is no macOS download yet.',
+  },
+  {
+    q: 'Is Zendia ready to be my only browser?',
+    a: 'Not for everyone yet. Zendia is at version 0.2.5, and Ladybird, the engine it is built on, is still alpha software. Some sites won’t work and it can crash, so keep your current browser installed while you try it.',
   },
 ];

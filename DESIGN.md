@@ -22,9 +22,16 @@
 
 ## 7-Section Clean-Slate Architecture
 1. **Swiss Architectural Top Bar (`SwissHeader`):** Edge-to-edge grid bar with brand coordinate cell, live chapter nav, sound/theme utility cells, and a full-height solid inverted `DOWNLOAD` block.
-2. **The Monolith Hero (`MonolithHero`):** Asymmetric 70/30 hairline header (`THE WEB, THROUGH real glass.` + concise promise & CTA) directly above a full-bleed interactive WebGL2 optical crystal lens stage rendered over bespoke studio glass photography with a live optical telemetry rail.
+2. **The Monolith Hero (`MonolithHero`):** Asymmetric 70/30 hairline header (`THE WEB, THROUGH real glass.` + concise promise, download, and `Watch the film`) directly above a 16:9 stage where the WebGL2 glass bends real footage of Zendia (a day clip and a night clip, one per theme), with a caption, a Pause control, and three glass finishes. Phones, which cannot run Zendia, get `Send to my computer` instead of a download.
 3. **Obsidian Exhibition Deck (`ExhibitionDeck`):** Full-bleed dark gallery staging all 6 real Zendia desktop captures (`Spaces`, `Colours`, `Split View`, `Compact`, `Profiles`, `Layouts`) with numbered index selectors, lightbox inspection, and an interactive `Ctrl+K` Command Bar modal.
 4. **Swiss Essentials Matrix (`EssentialsMatrix`):** Asymmetric `1px`-ruled architectural matrix featuring an interactive 6-browser Migration Inspector (`Chrome`/`Firefox`/`Edge`/`Brave`/`Arc`/`Zen`), live uBlock Origin & `cgx-webext` toggle, and native 4K/BitTorrent Downloads plate.
 5. **The Engineering Craft Bench (`CraftBench`):** Interactive dual-mode workbench switching between the code-accurate `mascot.rs` Physics Studio (`Pip`, `Duo`, `Drop` at gallery scale + 7-mode keycap console + real `vim.webp`/`command-bar.webp` plates) and the interactive WebGL2 `optics.rs` + `bowl.rs` Shader Bench.
 6. **Local Intelligence Desk (`AgentsDesk`):** Clean split showcasing local MCP Coding Agents (`@tab` mentions + interactive `Allow [y]` / `Deny [n]` permission simulator) and isolated Web Chat Side Panels alongside real desktop captures.
-7. **Obsidian Hardware Telemetry, Privacy & Closing Monolith (`TelemetryLedger` + `DownloadFooter`):** Colossal 3-column tabular benchmark scoreboard (`176.2 ms`, `121.4 MB`, `9.2 ms`), real `129.5 MB` YouTube Task Manager proof, plain network disclosure ledger, panoramic architectural glass band, platform Download Desk + FAQ, and edge-to-edge `ZENDIA` masthead footer.
+7. **Obsidian Hardware Telemetry, Privacy & Closing Monolith (`TelemetryLedger` + `DownloadFooter`):** Colossal 3-column tabular benchmark scoreboard (Round 7: `378.4 ms`, `113.0 MB`, `6.7 ms`), real `129.5 MB` YouTube Task Manager proof, plain network disclosure ledger, panoramic architectural glass band, platform Download Desk + FAQ, and edge-to-edge `ZENDIA` masthead footer.
+
+## Responsive States
+- **Above 1840px:** content stops growing; the obsidian and white bands still reach both edges.
+- **1080px and below (tablet):** menu button, full-width captures, paired cells stay side by side.
+- **860px and below:** paired cells stack.
+- **620px and below (phone):** one column, choice strips fill the width, captures pan in the lightbox.
+- **Touch screens at any width:** 44px targets, no keyboard hints. Smallest label size everywhere is `12px` (`--fs-micro`).

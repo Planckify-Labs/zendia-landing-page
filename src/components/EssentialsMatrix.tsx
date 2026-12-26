@@ -148,7 +148,7 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
               alt={extView === 'ublock' ? 'uBlock Origin running natively inside Zendia' : ''}
               aria-hidden={extView !== 'ublock'}
               className={`crossfade-img is-cover${extView === 'ublock' ? ' is-shown' : ''}`}
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             <img
@@ -156,7 +156,7 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
               alt={extView === 'sites' ? 'Zendia per-site extension permission toggles' : ''}
               aria-hidden={extView !== 'sites'}
               className={`crossfade-img is-cover${extView === 'sites' ? ' is-shown' : ''}`}
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             <button
@@ -172,7 +172,7 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
               }
               aria-label="Inspect extensions screenshot fullscreen"
             />
-            <span className="shot-zoom-hint" aria-hidden="true">Click to enlarge</span>
+            <span className="shot-zoom-hint" aria-hidden="true">Enlarge</span>
           </div>
         </div>
       </div>
@@ -184,7 +184,7 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
           <h3 className="em-sub">Save 4K video, audio, and large files in one place.</h3>
           <p className="em-copy">
             Large downloads pause and resume across restarts, torrents download natively in your
-            Library, and helper processes sleep at zero RAM until you need them.
+            Library, and the helper processes start only when you need them.
           </p>
 
           <dl className="spec-ledger">
@@ -212,6 +212,8 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
             <img
               src="/screenshots/downloads.webp"
               alt="Zendia Library Downloads manager with 4K video, subtitles, trim, chapters, and sponsor skip controls"
+              width={1920}
+              height={1200}
               loading="lazy"
               decoding="async"
             />
@@ -226,7 +228,7 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
               }
               aria-label="Inspect downloads screenshot fullscreen"
             />
-            <span className="shot-zoom-hint" aria-hidden="true">Click to enlarge</span>
+            <span className="shot-zoom-hint" aria-hidden="true">Enlarge</span>
           </div>
         </div>
       </div>

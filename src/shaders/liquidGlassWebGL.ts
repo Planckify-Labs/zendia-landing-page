@@ -344,31 +344,31 @@ export interface MipTriplet {
   aspect: number;
 }
 
-function makeTex(gl: WebGL2RenderingContext, w: number, h: number, data: TexImageSource | null = null): WebGLTexture {
+function makeTex(gl: WebGL2RenderingContext, w: number, h: number): WebGLTexture {
   const t = gl.createTexture()!;
   gl.bindTexture(gl.TEXTURE_2D, t);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  if (data) {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, data);
-  } else {
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  }
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   return t;
 }
 
-// Pre-bakes Zendia's `under` (sharp), `haze` (1/2 res soft blur), and `frost` (1/4 res deep blur) once per image
-export function buildMipTriplet(
+export interface LiveMip extends MipTriplet {
+  update: (src: TexImageSource) => void;
+  dispose: () => void;
+}
+
+// Zendia's `under` (sharp), `haze` (1/2 res soft blur) and `frost` (1/4 res deep blur) backdrop levels.
+// The scratch textures and framebuffer are kept so a playing video can refresh all three every frame.
+export function createLiveMip(
   gl: WebGL2RenderingContext,
   blurProg: WebGLProgram,
-  img: HTMLImageElement,
-): MipTriplet {
-  const w = img.naturalWidth || 1344;
-  const h = img.naturalHeight || 756;
-  const under = makeTex(gl, w, h, img);
-
+  w: number,
+  h: number,
+): LiveMip {
+  const under = makeTex(gl, w, h);
   const w2 = Math.max(64, Math.round(w / 2));
   const h2 = Math.max(64, Math.round(h / 2));
   const w4 = Math.max(48, Math.round(w / 4));
@@ -378,14 +378,9 @@ export function buildMipTriplet(
   const haze = makeTex(gl, w2, h2);
   const tmpFrost = makeTex(gl, w4, h4);
   const frost = makeTex(gl, w4, h4);
-
   const fbo = gl.createFramebuffer()!;
-  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-  gl.useProgram(blurProg);
   const uTex = gl.getUniformLocation(blurProg, 'uTex');
   const uDir = gl.getUniformLocation(blurProg, 'uDir');
-  gl.uniform1i(uTex, 0);
-  gl.activeTexture(gl.TEXTURE0);
 
   const blurPass = (src: WebGLTexture, dst: WebGLTexture, dw: number, dh: number, dx: number, dy: number) => {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dst, 0);
@@ -395,20 +390,39 @@ export function buildMipTriplet(
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
-  // Haze: gentle 2-pass blur
-  blurPass(under, tmpHaze, w2, h2, 2.2, 0);
-  blurPass(tmpHaze, haze, w2, h2, 0, 2.2);
+  const update = (src: TexImageSource) => {
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, under);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
 
-  // Frost: deep 4-pass blur at quarter resolution (just like onboarding/stage/glass.rs `soften`)
-  blurPass(haze, tmpFrost, w4, h4, 3.0, 0);
-  blurPass(tmpFrost, frost, w4, h4, 0, 3.0);
-  blurPass(frost, tmpFrost, w4, h4, 4.2, 0);
-  blurPass(tmpFrost, frost, w4, h4, 0, 4.2);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.useProgram(blurProg);
+    gl.uniform1i(uTex, 0);
 
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  gl.deleteFramebuffer(fbo);
-  gl.deleteTexture(tmpHaze);
-  gl.deleteTexture(tmpFrost);
+    blurPass(under, tmpHaze, w2, h2, 2.2, 0);
+    blurPass(tmpHaze, haze, w2, h2, 0, 2.2);
+    blurPass(haze, tmpFrost, w4, h4, 3.0, 0);
+    blurPass(tmpFrost, frost, w4, h4, 0, 3.0);
+    blurPass(frost, tmpFrost, w4, h4, 4.2, 0);
+    blurPass(tmpFrost, frost, w4, h4, 0, 4.2);
 
-  return { under, haze, frost, aspect: w / h };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+
+  const dispose = () => {
+    [under, haze, frost, tmpHaze, tmpFrost].forEach((t) => gl.deleteTexture(t));
+    gl.deleteFramebuffer(fbo);
+  };
+
+  return { under, haze, frost, aspect: w / h, update, dispose };
+}
+
+export function buildMipTriplet(
+  gl: WebGL2RenderingContext,
+  blurProg: WebGLProgram,
+  img: HTMLImageElement,
+): LiveMip {
+  const mip = createLiveMip(gl, blurProg, img.naturalWidth || 1344, img.naturalHeight || 756);
+  mip.update(img);
+  return mip;
 }

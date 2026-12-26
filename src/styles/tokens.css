@@ -9,6 +9,9 @@
   --font-italic: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Smallest label size anywhere on the page */
+  --fs-micro: 12px;
+
   /* Light Mode: Museum Stone Architectural Paper */
   --bg: #ecece7;
   --surface: #ffffff;
@@ -47,7 +50,12 @@
 
   /* Layout Rhythm */
   --nav-h: 58px;
-  --pad-x: clamp(18px, 3.2vw, 44px);
+  --page-max: 1840px;
+  --pad-x: max(
+    clamp(18px, 3.2vw, 48px),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

@@ -41,6 +41,11 @@ canvas {
   max-width: 100%;
 }
 
+/* The width and height attributes reserve space; the drawn height still follows the width */
+img {
+  height: auto;
+}
+
 button,
 input,
 select {
@@ -177,12 +182,16 @@ ol {
 
 .arch-btn-primary:hover {
   background: var(--inv-bg-hover);
-  transform: translateY(-1px);
+}
+
+.arch-btn-primary:active,
+.arch-btn-secondary:active {
+  transform: translateY(1px);
 }
 
 .arch-btn-meta {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-micro);
   opacity: 0.72;
 }
 
@@ -229,7 +238,7 @@ ol {
   background: rgba(9, 10, 14, 0.86);
   color: #f4f5f7;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-micro);
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
@@ -241,4 +250,20 @@ ol {
 .shot-zoom-btn:focus-visible + .shot-zoom-hint {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Touch screens have no hover, so the hint stays visible there */
+@media (hover: none) {
+  .shot-zoom-hint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

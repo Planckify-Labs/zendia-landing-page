@@ -32,17 +32,17 @@ export function SwissHeader({ theme, onToggleTheme, audioState, onToggleMusic }:
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
-    const targets = NAV_ITEMS.map((n) => document.querySelector(n.href)).filter(Boolean) as Element[];
+    // The hero and download sections have no nav item, so reaching them clears the highlight
+    const targets = ['#top', ...NAV_ITEMS.map((n) => n.href), '#download']
+      .map((id) => document.querySelector(id)).filter(Boolean) as Element[];
     if (targets.length === 0) return;
 
     const io = new IntersectionObserver(
       (entries) => {
-        const hit = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (hit?.target?.id) setActiveId(`#${hit.target.id}`);
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit) setActiveId(`#${hit.target.id}`);
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.4] },
+      { rootMargin: '-35% 0px -64% 0px', threshold: 0 },
     );
     targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
@@ -75,6 +75,7 @@ export function SwissHeader({ theme, onToggleTheme, audioState, onToggleMusic }:
                 key={item.href}
                 href={item.href}
                 className={`sh-nav-link${activeId === item.href ? ' is-current' : ''}`}
+                aria-current={activeId === item.href ? 'true' : undefined}
               >
                 <span className="sh-nav-idx" aria-hidden="true">[{item.idx}]</span>
                 <span>{item.label}</span>

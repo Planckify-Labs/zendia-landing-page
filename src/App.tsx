@@ -5,6 +5,7 @@ import { CraftBench } from './components/CraftBench';
 import { DownloadFooter } from './components/DownloadFooter';
 import { EssentialsMatrix } from './components/EssentialsMatrix';
 import { ExhibitionDeck } from './components/ExhibitionDeck';
+import { FilmDialog } from './components/FilmDialog';
 import { Lightbox } from './components/Lightbox';
 import { MonolithHero } from './components/MonolithHero';
 import { SwissHeader } from './components/SwissHeader';
@@ -23,6 +24,8 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const [audioState, setAudioState] = useState<PlaybackState>('idle');
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+
+  const [filmOpen, setFilmOpen] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -55,6 +58,15 @@ export function App() {
     soundEngine.playSelect(true);
   }, []);
 
+  const openFilm = useCallback(() => {
+    soundEngine.stopMusic();
+    setFilmOpen(true);
+  }, []);
+
+  const closeFilm = useCallback(() => {
+    setFilmOpen(false);
+  }, []);
+
   const closeLightbox = useCallback(() => {
     setLightboxImage(null);
   }, []);
@@ -73,8 +85,8 @@ export function App() {
       />
 
       <main id="main">
-        {/* Section 1: Swiss Architectural Split + Full-Bleed Live WebGL2 Crystal Stage */}
-        <MonolithHero theme={theme} audioState={audioState} onToggleMusic={handleToggleMusic} />
+        {/* Section 1: Headline, download and film, over real Zendia footage behind live glass */}
+        <MonolithHero theme={theme} onOpenFilm={openFilm} />
 
         {/* Section 2: Obsidian Exhibition Deck of Real Zendia Captures + Command Bar */}
         <ExhibitionDeck onOpenLightbox={openLightbox} />
@@ -96,6 +108,7 @@ export function App() {
       </main>
 
       <Lightbox image={lightboxImage} onClose={closeLightbox} />
+      <FilmDialog open={filmOpen} onClose={closeFilm} />
     </>
   );
 }

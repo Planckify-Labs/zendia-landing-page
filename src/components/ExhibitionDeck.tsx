@@ -10,7 +10,8 @@ interface ExhibitPlate {
   num: string;
   label: string;
   title: string;
-  shortcut: string;
+  /** Default key from Zendia's Base/res/keyboard/standard.toml, when the feature has one */
+  shortcut?: string;
   summary: string;
   src: string;
   alt: string;
@@ -22,7 +23,7 @@ const PLATES: ExhibitPlate[] = [
     num: '01',
     label: 'Liquid Glass Spaces',
     title: 'Every workspace keeps its own light, tabs, and calm.',
-    shortcut: 'Alt+1..4',
+    shortcut: 'Ctrl+Alt+Right',
     summary:
       'Organize Atelier, Systems, Editorial, and Night into distinct translucent spaces with collapsible folders, Essentials tiles, and adaptive contrast typography.',
     src: '/screenshots/hero.webp',
@@ -33,7 +34,6 @@ const PLATES: ExhibitPlate[] = [
     num: '02',
     label: 'Colours & Textures',
     title: 'Real optical material tuned to each space.',
-    shortcut: 'Space s c',
     summary:
       'Dial glass strength from clear prism to satin frost, pick per-space palettes, and layer subtle Grain, Sand, Denim, or Tweed textures without losing ink legibility.',
     src: '/screenshots/colours.webp',
@@ -44,7 +44,7 @@ const PLATES: ExhibitPlate[] = [
     num: '03',
     label: 'Side-by-Side Split View',
     title: 'Two live pages framed inside one quiet glass window.',
-    shortcut: 'Ctrl+Shift+S',
+    shortcut: 'Ctrl+Alt+V',
     summary:
       'Read documentation on the left and write, compare, or preview on the right with independent scrolling, zoom, and resize controls.',
     src: '/screenshots/split.webp',
@@ -55,7 +55,7 @@ const PLATES: ExhibitPlate[] = [
     num: '04',
     label: 'Compact Mode',
     title: 'Every bar vanishes until your cursor asks for it.',
-    shortcut: 'Ctrl+Alt+C',
+    shortcut: 'Ctrl+S',
     summary:
       'Tuck the sidebar and toolbar completely out of view so reading, video, and full-screen web apps claim every pixel of your display.',
     src: '/screenshots/layout-compact.webp',
@@ -66,7 +66,6 @@ const PLATES: ExhibitPlate[] = [
     num: '05',
     label: 'Isolated Profiles',
     title: 'Personal, Studio, and Systems never bleed together.',
-    shortcut: 'Ctrl+Shift+P',
     summary:
       'Each profile runs its own cookies, logins, extensions, pixel avatar, and calm New Tab page so switching contexts takes one click.',
     src: '/screenshots/profiles.webp',
@@ -77,7 +76,6 @@ const PLATES: ExhibitPlate[] = [
     num: '06',
     label: 'Flexible Chrome Layout',
     title: 'Sidebar on the left, right, or classic top bar.',
-    shortcut: 'Layout',
     summary:
       'Keep vertical tabs in a left or right Liquid Glass sidebar, or switch back to a traditional horizontal top toolbar whenever you prefer.',
     src: '/screenshots/layout-toolbar.webp',
@@ -89,7 +87,7 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
   const [activeId, setActiveId] = useState(PLATES[0].id);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
+  const cmdRef = useRef<HTMLDialogElement>(null);
 
   const active = PLATES.find((p) => p.id === activeId) ?? PLATES[0];
 
@@ -98,18 +96,20 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCmdOpen((v) => !v);
-      } else if (e.key === 'Escape' && cmdOpen) {
-        setCmdOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [cmdOpen]);
+  }, []);
 
   useEffect(() => {
-    if (cmdOpen) {
+    const d = cmdRef.current;
+    if (!d) return;
+    if (cmdOpen && !d.open) {
       setQuery('');
-      window.setTimeout(() => inputRef.current?.focus(), 20);
+      d.showModal();
+    } else if (!cmdOpen && d.open) {
+      d.close();
     }
   }, [cmdOpen]);
 
@@ -157,7 +157,7 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
       </div>
 
       <div className="ex-stage-grid">
-        {/* Left Swiss Index List */}
+        {/* Index: beside the capture on wide screens, under it on phones so a tap changes what is in view */}
         <div className="ex-index-col" role="tablist" aria-label="Zendia interface captures">
           {PLATES.map((plate, i) => {
             const selected = plate.id === active.id;
@@ -175,7 +175,7 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
               >
                 <span className="ex-row-num">{plate.num}</span>
                 <span className="ex-row-label">{plate.label}</span>
-                <kbd className="ex-row-key">{plate.shortcut}</kbd>
+                {plate.shortcut && <kbd className="ex-row-key">{plate.shortcut}</kbd>}
               </button>
             );
           })}
@@ -193,7 +193,7 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
                   alt={isCurrent ? plate.alt : ''}
                   aria-hidden={!isCurrent}
                   className={`crossfade-img${isCurrent ? ' is-shown' : ''}`}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               );
@@ -204,49 +204,49 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
               onClick={() => onOpenLightbox(active.src, `${active.label}: ${active.title}`)}
               aria-label={`Inspect ${active.label} fullscreen`}
             />
-            <span className="shot-zoom-hint" aria-hidden="true">Click to inspect fullscreen</span>
+            <span className="shot-zoom-hint" aria-hidden="true">Enlarge</span>
           </div>
+        </div>
 
-          <div className="ex-spec-foot">
-            <div className="ex-spec-copy">
-              <h3>{active.title}</h3>
-              <p>{active.summary}</p>
-            </div>
-            <button
-              type="button"
-              className="ex-zoom-link"
-              onClick={() => onOpenLightbox(active.src, `${active.label}: ${active.title}`)}
-            >
-              View full screen
-            </button>
+        <div className="ex-spec-foot">
+          <div className="ex-spec-copy">
+            <h3>{active.title}</h3>
+            <p>{active.summary}</p>
           </div>
+          <button
+            type="button"
+            className="ex-zoom-link"
+            onClick={() => onOpenLightbox(active.src, `${active.label}: ${active.title}`)}
+          >
+            View full screen
+          </button>
         </div>
       </div>
 
       {/* Real Frosted Command Bar Modal (1 of at most 1 CSS backdrop-filter overlay on site) */}
-      {cmdOpen && (
-        <div
-          className="cmd-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Zendia Command Bar"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setCmdOpen(false);
-          }}
-        >
-          <div className="cmd-modal">
+      <dialog
+        ref={cmdRef}
+        className="cmd-modal"
+        aria-label="Zendia Command Bar"
+        onClose={() => setCmdOpen(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setCmdOpen(false);
+        }}
+      >
+        {cmdOpen && (
+          <div>
             <div className="cmd-head">
               <span className="cmd-prefix" aria-hidden="true">&gt;</span>
               <input
-                ref={inputRef}
+                autoFocus
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a view: split, compact, profiles, colours, layout..."
+                placeholder="Try split, compact, or profiles"
                 aria-label="Filter Zendia interface views"
               />
               <button type="button" className="cmd-esc" onClick={() => setCmdOpen(false)}>
-                Esc
+                Close
               </button>
             </div>
 
@@ -267,15 +267,15 @@ export function ExhibitionDeck({ onOpenLightbox }: ExhibitionDeckProps) {
                     >
                       <span className="cmd-row-num">{p.num}</span>
                       <span className="cmd-row-name">{p.label}</span>
-                      <kbd>{p.shortcut}</kbd>
+                      {p.shortcut && <kbd>{p.shortcut}</kbd>}
                     </button>
                   </li>
                 ))
               )}
             </ul>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }
