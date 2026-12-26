@@ -9,6 +9,8 @@ export const ISSUES_URL = 'https://github.com/Planckify-Labs/zendia-desktop/issu
 export const CGX_WEBEXT_URL = 'https://github.com/Planckify-Labs/cgx-webext';
 export const LADYBIRD_URL = 'https://github.com/LadybirdBrowser/ladybird';
 export const FREYA_URL = 'https://github.com/freya-rs/freya';
+export const AUTHOR_X_HANDLE = '@satriaali07';
+export const AUTHOR_X_URL = 'https://x.com/satriaali07';
 
 export type AtmosphereId = 'dawn' | 'lagoon' | 'meadow' | 'twilight';
 
