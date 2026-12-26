@@ -483,7 +483,7 @@
   font-weight: 700;
   font-size: clamp(3rem, 7.2vw, 6.8rem);
   line-height: 0.92;
-  letter-spacing: -0.048em;
+  letter-spacing: -0.026em;
   color: var(--ink);
 }
 
@@ -535,7 +535,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  min-height: 260px;
+  min-height: 200px;
   max-height: min(80svh, 960px);
   overflow: hidden;
   cursor: crosshair;

@@ -373,17 +373,17 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
             <span>FREE &amp; OPEN SOURCE</span>
           </div>
           <h1 id="hero-heading" className="mh-display">
-            THE WEB,
+            OPEN A TAB.
             <br />
-            THROUGH <em>real glass.</em>
+            <em>Breathe out.</em>
           </h1>
         </div>
 
         <div className="mh-action-cell">
           <p className="mh-promise">
-            A fast, quiet browser on the new Ladybird engine, not Chrome’s. It runs both Chrome and
-            Firefox extensions, works with the AI agent you already use, and has no tracking and no
-            account.
+            Zendia is a browser that feels like yours from the first minute. Drag the sun, and it
+            takes on your colours. Chrome and Firefox extensions both work, and there’s no tracking
+            and no account.
           </p>
 
           <div className="mh-actions">

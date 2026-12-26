@@ -11,7 +11,7 @@
 - **Exhibition & Telemetry Obsidian Chapters:** Dedicated deep carbon `#090A0E` with `#F4F5F7` ink (`18.5:1`), `#BCC1D0` secondary (`11.2:1`), and `#FFAE63` amber telemetry highlights (`11.4:1`).
 
 ## Typography
-- **Monumental Display & Structural UI:** `Bricolage Grotesque` (400–800) with crisp architectural proportions and tight `-0.045em` display tracking.
+- **Monumental Display & Structural UI:** `Bricolage Grotesque` (400–800) with crisp architectural proportions and `-0.026em` display tracking, tight without letters touching.
 - **Sculptural Poetic Accents:** Italic `Fraunces` reserved strictly for 1–2 emphasized words in primary statements.
 - **Coordinates, Shortcuts, CLI & Hardware Telemetry:** `IBM Plex Mono` (`tabular-nums`) strictly for grid indices (`[01]`), optical readouts, keycaps, URLs, and benchmarks.
 
@@ -22,7 +22,7 @@
 
 ## 7-Section Clean-Slate Architecture
 1. **Swiss Architectural Top Bar (`SwissHeader`):** Edge-to-edge grid bar with brand coordinate cell, live chapter nav, sound/theme utility cells, and a full-height solid inverted `DOWNLOAD` block.
-2. **The Monolith Hero (`MonolithHero`):** Asymmetric 70/30 hairline header (`THE WEB, THROUGH real glass.` + concise promise and download) directly above a 16:9 stage showing Zendia's own setup: the sun in its glass drop dragged across the valley, which recolours with it (a seamless day loop in light, a night loop in dark). It matches the headline and the logo, and no other browser has it, so features every browser shares, such as ad blocking, don't belong here. One WebGL2 glass drop rests on the meadow and follows the pointer; there is a caption, a Pause control, and two glass finishes. Phones, which cannot run Zendia, get `Send to my computer` instead of a download.
+2. **The Monolith Hero (`MonolithHero`):** Asymmetric 70/30 hairline header (`OPEN A TAB. Breathe out.` + concise promise and download; the headline says how Zendia feels, the promise gives the reasons) directly above a 16:9 stage showing Zendia's own setup: the sun in its glass drop dragged across the valley, which recolours with it (a seamless day loop in light, a night loop in dark). It matches the headline and the logo, and no other browser has it, so features every browser shares, such as ad blocking, don't belong here. One WebGL2 glass drop rests on the meadow and follows the pointer; there is a caption, a Pause control, and two glass finishes. Phones, which cannot run Zendia, get `Send to my computer` instead of a download.
 3. **Obsidian Exhibition Deck (`ExhibitionDeck`):** Full-bleed dark gallery staging all 6 real Zendia desktop captures (`Spaces`, `Colours`, `Split View`, `Compact`, `Profiles`, `Layouts`) with numbered index selectors, lightbox inspection, and an interactive `Ctrl+K` Command Bar modal.
 4. **Swiss Essentials Matrix (`EssentialsMatrix`):** Asymmetric `1px`-ruled architectural matrix featuring an interactive 6-browser Migration Inspector (`Chrome`/`Firefox`/`Edge`/`Brave`/`Arc`/`Zen`), Chrome and Firefox extensions through `cgx-webext` with the per-site control capture, and native 4K/BitTorrent Downloads plate.
 5. **The Engineering Craft Bench (`CraftBench`):** Interactive dual-mode workbench switching between the code-accurate `mascot.rs` Physics Studio (`Pip`, `Duo`, `Drop` at gallery scale + 7-mode keycap console + real `vim.webp`/`command-bar.webp` plates) and the interactive WebGL2 `optics.rs` + `bowl.rs` Shader Bench.
