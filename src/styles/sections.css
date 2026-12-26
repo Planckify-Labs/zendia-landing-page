@@ -550,7 +550,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 14%;
 }
 
 .mh-stage-canvas {
@@ -578,6 +578,7 @@
 .mh-caption {
   font-size: 14px;
   color: var(--ink-2);
+  text-wrap: balance;
 }
 
 .mh-stage-controls {
@@ -813,10 +814,6 @@
   background: #0d0f17;
 }
 
-.ext-plate-stage {
-  aspect-ratio: 3 / 2;
-}
-
 .ad-plate-stage {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -832,10 +829,6 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.24s var(--ease-out);
-}
-
-.crossfade-img.is-cover {
-  object-fit: cover;
 }
 
 .crossfade-img.is-shown {
@@ -1020,19 +1013,6 @@
 .em-cell-migrate,
 .em-cell-dl-copy {
   border-right: 1px solid var(--rule);
-}
-
-.em-cell-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.em-cell-bar .cell-kicker {
-  margin-bottom: 0;
 }
 
 .em-cell-ext .plate-box {
@@ -2388,14 +2368,12 @@
 
   /* A row of choices fills the width, so wrapping never leaves an empty cell */
   .bench-header-bar .inline-seg,
-  .em-cell-bar .inline-seg,
   .browser-selector {
     display: grid;
     width: 100%;
   }
 
-  .bench-header-bar .inline-seg,
-  .em-cell-bar .inline-seg {
+  .bench-header-bar .inline-seg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

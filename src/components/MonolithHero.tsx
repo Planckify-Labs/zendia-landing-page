@@ -16,29 +16,32 @@ interface MonolithHeroProps {
   theme: 'light' | 'dark';
 }
 
-type OpticPreset = 'crystal' | 'frost' | 'morph';
+type OpticPreset = 'crystal' | 'frost';
 
-const PRESET_VALUES: Record<OpticPreset, { label: string; clarity: number; bowlRound: number; split: number }> = {
-  crystal: { label: 'Clear', clarity: 0.9, bowlRound: 0.0, split: 0.22 },
-  frost: { label: 'Frost', clarity: 0.26, bowlRound: 0.0, split: 0.14 },
-  morph: { label: 'Drop', clarity: 0.84, bowlRound: 1.0, split: 0.28 },
+const PRESET_VALUES: Record<OpticPreset, { label: string; clarity: number; split: number }> = {
+  crystal: { label: 'Clear', clarity: 0.9, split: 0.22 },
+  frost: { label: 'Frosted', clarity: 0.26, split: 0.14 },
 };
 
-// Recorded in the app by release-video/projects/launch/capture
+// Zendia 0.2.5's first run, filmed with the rig in release-video/projects/launch/capture. The sun is dragged in a
+// closed path, so each clip ends on the frame it starts with.
 const FOOTAGE = {
   light: {
-    src: '/film/hero-day.mp4',
-    poster: '/film/hero-day.webp',
-    alt: 'Zendia open on a page covered in ads, which disappear one by one',
-    caption: 'Recorded in Zendia: clearing the ads off a page',
+    src: '/film/sun-day.mp4',
+    poster: '/film/sun-day.webp',
+    alt: 'Zendia’s setup: a sun inside a glass drop is dragged across a valley, and the whole scene changes colour with it',
+    caption: 'Recorded in Zendia’s setup: drag the sun to choose your colours',
   },
   dark: {
-    src: '/film/hero-night.mp4',
-    poster: '/film/hero-night.webp',
-    alt: 'Zendia at night with Vim mode on, jumping to links from the keyboard',
-    caption: 'Recorded in Zendia: jumping to a link from the keyboard',
+    src: '/film/sun-night.mp4',
+    poster: '/film/sun-night.webp',
+    alt: 'Zendia’s setup by night: a moon inside a glass drop is dragged across a valley, and the whole scene changes colour with it',
+    caption: 'Recorded in Zendia’s setup: hang the sun low and it’s night',
   },
 } as const;
+
+// How far down a short stage crops the footage from, as in .mh-stage-fallback. Keeps the title and the moon in view.
+const CROP_Y = 0.14;
 
 const DOWNLOAD_LABEL: Record<Exclude<Platform, 'mobile'>, string> = {
   linux: 'Download for Linux',
@@ -135,11 +138,12 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
       .catch(() => {});
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Untouched, the drop rests on the meadow, clear of the sun's path and the title.
     const ptr = {
-      x: 0.28,
-      y: 0.32,
-      tx: 0.28,
-      ty: 0.32,
+      x: 0.5,
+      y: 0.82,
+      tx: 0.5,
+      ty: 0.82,
       vx: 0,
       vy: 0,
       inside: false,
@@ -194,10 +198,6 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
       uCount: gl.getUniformLocation(glassProg, 'uCount'),
       uBoxes: gl.getUniformLocation(glassProg, 'uBoxes'),
       uAbout: gl.getUniformLocation(glassProg, 'uAbout'),
-      uBowl: gl.getUniformLocation(glassProg, 'uBowl'),
-      uBowlAxis: gl.getUniformLocation(glassProg, 'uBowlAxis'),
-      uBowlRounded: gl.getUniformLocation(glassProg, 'uBowlRounded'),
-      uBowlGlassy: gl.getUniformLocation(glassProg, 'uBowlGlassy'),
       uMerge: gl.getUniformLocation(glassProg, 'uMerge'),
       uBevel: gl.getUniformLocation(glassProg, 'uBevel'),
       uReach: gl.getUniformLocation(glassProg, 'uReach'),
@@ -216,7 +216,6 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
     const about = new Float32Array(32);
     let nightMix = optsRef.current.night;
     let claritySmooth = PRESET_VALUES[optsRef.current.preset].clarity;
-    let bowlRoundSmooth = PRESET_VALUES[optsRef.current.preset].bowlRound;
     let splitSmooth = PRESET_VALUES[optsRef.current.preset].split;
     let lastTime = performance.now();
     let shownVideo: HTMLVideoElement | null = null;
@@ -255,8 +254,8 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
 
       if (!ptr.inside && !reduceMotion) {
         const t = now * 0.0007;
-        ptr.tx = 0.24 + Math.cos(t) * 0.09;
-        ptr.ty = 0.36 + Math.sin(t * 1.25) * 0.12;
+        ptr.tx = 0.5 + Math.cos(t) * 0.07;
+        ptr.ty = 0.82 + Math.sin(t * 1.25) * 0.03;
       }
 
       const k = ptr.inside ? 170 : 75;
@@ -270,15 +269,10 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
       const damp = 1 - Math.exp(-7 * dt);
       nightMix += (optsRef.current.night - nightMix) * damp;
       claritySmooth += (spec.clarity - claritySmooth) * damp;
-      bowlRoundSmooth += (spec.bowlRound - bowlRoundSmooth) * damp;
       splitSmooth += (spec.split - splitSmooth) * damp;
       ptr.strength += ((ptr.inside ? 0.92 : 0.32) - ptr.strength) * damp;
 
       const minDim = Math.min(cw, ch);
-      const bowlRadius = minDim * 0.15;
-      const bowlCx = cw * 0.16;
-      const bowlCy = ch * 0.42;
-
       const dropR = minDim * 0.1;
       const speed = Math.min(2.2, Math.hypot(ptr.vx, ptr.vy));
       const stretch = 1 + speed * 0.14;
@@ -313,19 +307,12 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
       gl.uniform1f(u.uDpr, dpr);
       gl.uniform1f(u.uNightMix, nightMix);
       gl.uniform1f(u.uHueShift, 0);
-      // Anchored to the top edge, so a short stage keeps the address bar in view
-      gl.uniform2f(u.uImgAspect, dayMip.aspect, 0);
+      gl.uniform2f(u.uImgAspect, dayMip.aspect, CROP_Y);
       gl.uniform1f(u.uParallaxY, 0);
 
       gl.uniform1i(u.uCount, 1);
       gl.uniform4fv(u.uBoxes, boxes);
       gl.uniform4fv(u.uAbout, about);
-
-      const tilt = (-42 * Math.PI) / 180 + (reduceMotion ? 0 : Math.sin(now * 0.0008) * 0.05);
-      gl.uniform4f(u.uBowl, bowlCx, bowlCy, bowlRadius, 1.0);
-      gl.uniform2f(u.uBowlAxis, Math.sin(tilt), Math.cos(tilt));
-      gl.uniform1f(u.uBowlRounded, bowlRoundSmooth);
-      gl.uniform1f(u.uBowlGlassy, claritySmooth);
 
       gl.uniform1f(u.uMerge, minDim * 0.09);
       gl.uniform1f(u.uBevel, 36.0);
@@ -394,8 +381,9 @@ export function MonolithHero({ theme }: MonolithHeroProps) {
 
         <div className="mh-action-cell">
           <p className="mh-promise">
-            A fast, quiet browser with no tracking and no account. It blocks ads from your first
-            tab, runs Chrome and Firefox extensions, and brings your bookmarks with you.
+            A fast, quiet browser on the new Ladybird engine, not Chrome’s. It runs both Chrome and
+            Firefox extensions, works with the AI agent you already use, and has no tracking and no
+            account.
           </p>
 
           <div className="mh-actions">

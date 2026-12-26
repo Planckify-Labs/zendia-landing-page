@@ -47,7 +47,6 @@ const IMPORT_BROWSERS = [
 
 export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
   const [sourceBrowser, setSourceBrowser] = useState(IMPORT_BROWSERS[0].id);
-  const [extView, setExtView] = useState<'ublock' | 'sites'>('ublock');
 
   const currentSource = IMPORT_BROWSERS.find((b) => b.id === sourceBrowser) ?? IMPORT_BROWSERS[0];
 
@@ -58,7 +57,7 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
         <span>EVERYDAY ESSENTIALS · READY DAY ONE</span>
       </div>
 
-      {/* Row 1: Asymmetric 56 / 44 Swiss Split: 1-Click Migration Inspector + uBlock Origin / cgx-webext */}
+      {/* Row 1: Asymmetric 56 / 44 Swiss Split: 1-Click Migration Inspector + Chrome and Firefox extensions */}
       <div className="em-row em-row-top">
         <div className="em-cell em-cell-migrate">
           <p className="cell-kicker">02.A · SWITCH IN SECONDS</p>
@@ -103,59 +102,23 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
         </div>
 
         <div className="em-cell em-cell-ext">
-          <div className="em-cell-bar">
-            <p className="cell-kicker">02.B · EXTENSIONS &amp; AD BLOCKING</p>
-            <div className="inline-seg" role="tablist" aria-label="Extension screenshot view">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={extView === 'ublock'}
-                className={extView === 'ublock' ? 'is-active' : ''}
-                onClick={() => {
-                  setExtView('ublock');
-                  soundEngine.playSelect(true);
-                }}
-              >
-                uBlock Origin
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={extView === 'sites'}
-                className={extView === 'sites' ? 'is-active' : ''}
-                onClick={() => {
-                  setExtView('sites');
-                  soundEngine.playSelect(true);
-                }}
-              >
-                Per-site control
-              </button>
-            </div>
-          </div>
-
-          <h3 className="em-sub">uBlock Origin ready from tab one.</h3>
+          <p className="cell-kicker">02.B · EXTENSIONS</p>
+          <h3 className="em-sub">Chrome and Firefox extensions, in one browser.</h3>
           <p className="em-copy">
-            Install Chrome and Firefox extensions through our open-source Rust runtime{' '}
+            Install from either store. Our open-source Rust runtime{' '}
             <a href={CGX_WEBEXT_URL} target="_blank" rel="noopener noreferrer" className="text-link">
               cgx-webext
-            </a>
-            . Each extension runs isolated and can be toggled on or off per website.
+            </a>{' '}
+            runs both kinds side by side, and you choose where each one works: always, only when you
+            click it, or never on this site.
           </p>
 
-          <div className="plate-box ext-plate-stage">
-            <img
-              src="/screenshots/ublock.webp"
-              alt={extView === 'ublock' ? 'uBlock Origin running natively inside Zendia' : ''}
-              aria-hidden={extView !== 'ublock'}
-              className={`crossfade-img is-cover${extView === 'ublock' ? ' is-shown' : ''}`}
-              loading="lazy"
-              decoding="async"
-            />
+          <div className="plate-box">
             <img
               src="/screenshots/extension-sites.webp"
-              alt={extView === 'sites' ? 'Zendia per-site extension permission toggles' : ''}
-              aria-hidden={extView !== 'sites'}
-              className={`crossfade-img is-cover${extView === 'sites' ? ' is-shown' : ''}`}
+              alt="An extension’s menu in Zendia: always run on this site, only when clicked, or never"
+              width={1500}
+              height={1000}
               loading="lazy"
               decoding="async"
             />
@@ -164,10 +127,8 @@ export function EssentialsMatrix({ onOpenLightbox }: EssentialsMatrixProps) {
               className="shot-zoom-btn"
               onClick={() =>
                 onOpenLightbox(
-                  extView === 'ublock' ? '/screenshots/ublock.webp' : '/screenshots/extension-sites.webp',
-                  extView === 'ublock'
-                    ? 'uBlock Origin running natively inside Zendia'
-                    : 'Zendia per-site extension manager',
+                  '/screenshots/extension-sites.webp',
+                  'Choosing where an extension runs in Zendia',
                 )
               }
               aria-label="Inspect extensions screenshot fullscreen"

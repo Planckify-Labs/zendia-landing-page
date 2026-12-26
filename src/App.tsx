@@ -79,7 +79,7 @@ export function App() {
         {/* Section 2: Obsidian Exhibition Deck of Real Zendia Captures + Command Bar */}
         <ExhibitionDeck onOpenLightbox={openLightbox} />
 
-        {/* Section 3: 1px Swiss Grid Essentials Matrix (6-Browser Importer + uBlock + 4K/Torrents) */}
+        {/* Section 3: 1px Swiss Grid Essentials Matrix (6-Browser Importer + Extensions + 4K/Torrents) */}
         <EssentialsMatrix onOpenLightbox={openLightbox} />
 
         {/* Section 4: Engineering Craft Bench (Live StrictMode-Safe mascot.rs Physics + optics.rs Shader) */}
